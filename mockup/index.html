@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Mockup — Cozy Desktop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Courier+Prime:wght@400;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,100,1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf6ee; --paper-shade:#efe3d3; --ink:#4b3a33; --ink-soft:#8a7268;
+  --blush:#f4c9d3; --rose:#d9627f; --kraft:#d6b587;
+  --shadow-warm:rgba(92,58,52,.16);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* ================= palet waktu ================= */
+[data-time="siang"]{
+  --sky-top:#8fb6ea; --sky-mid:#c0d2f1; --sky-glow:#f6d9e6; --sky-bot:#fde8df; --haze:#f1e9f1;
+  --cloud:#f6cddb; --cloud-hi:#fff5f7; --cloud-lo:#d6b4d8;
+  --mount:#a7b3d6; --mount-far:#c6cde6; --mount-lit:#eedde6;
+  --glow-col:#fff1e6; --glow-o:.55; --mist:#ffffff; --mist-o:.6;
+  --hill-a:#b9da9c; --hill-b:#9dcb80; --hill-c:#88bf6e; --hill-d:#a6d488; --hill-dark:#5e9a55;
+  --tree:#5f9a58; --tree-hi:#86bb70; --stroke-hi:#fffbe8; --bloom:.55; --stars:0; --sun:0; --moon:0;
+  --widget-dim:1; --cat-b:1; --cat-s:1;
+}
+[data-time="sunrise"]{
+  --sky-top:#e9aec6; --sky-mid:#f8c9cf; --sky-glow:#ffe0bd; --sky-bot:#fff1dc; --haze:#fde4d6;
+  --cloud:#f8b7c3; --cloud-hi:#fff0e0; --cloud-lo:#db96ae;
+  --mount:#b8a4c6; --mount-far:#dcc4d6; --mount-lit:#f8c6b2;
+  --glow-col:#ffd9b0; --glow-o:1; --mist:#fff1ea; --mist-o:.65;
+  --hill-a:#c9da98; --hill-b:#acce82; --hill-c:#99c272; --hill-d:#b8d88c; --hill-dark:#6f9a5c;
+  --tree:#6a985c; --tree-hi:#94bc78; --stroke-hi:#fff4dc; --bloom:.35; --stars:.12; --sun:1; --moon:0;
+  --widget-dim:1; --cat-b:1; --cat-s:1;
+}
+[data-time="sunset"]{
+  --sky-top:#8a86cc; --sky-mid:#c7a3d0; --sky-glow:#ffbfa4; --sky-bot:#ffe0c4; --haze:#f3c7c2;
+  --cloud:#f1b2c8; --cloud-hi:#ffe2cf; --cloud-lo:#a98bc0;
+  --mount:#9a87b4; --mount-far:#c09bbd; --mount-lit:#f3aa98;
+  --glow-col:#ffcc9e; --glow-o:1; --mist:#fbe0e4; --mist-o:.55;
+  --hill-a:#adbf82; --hill-b:#93ae70; --hill-c:#7fa063; --hill-d:#9cb878; --hill-dark:#557a4c;
+  --tree:#537c4f; --tree-hi:#789c64; --stroke-hi:#ffe4c8; --bloom:.2; --stars:.3; --sun:1; --moon:0;
+  --widget-dim:.97; --cat-b:.92; --cat-s:.95;
+}
+[data-time="malam"]{
+  --sky-top:#171c3d; --sky-mid:#2b2f5e; --sky-glow:#56507f; --sky-bot:#6a5d88; --haze:#4b4874;
+  --cloud:#6b6399; --cloud-hi:#9d90c6; --cloud-lo:#3f3868;
+  --mount:#363e63; --mount-far:#4a4d76; --mount-lit:#625d92;
+  --glow-col:#8c7fc6; --glow-o:.35; --mist:#8d86b8; --mist-o:.22;
+  --hill-a:#3f5f59; --hill-b:#36564c; --hill-c:#2e4a42; --hill-d:#3a5a4f; --hill-dark:#1f3530;
+  --tree:#233c37; --tree-hi:#33514a; --stroke-hi:#5d7d74; --bloom:0; --stars:1; --sun:0; --moon:1;
+  --widget-dim:.88; --cat-b:.72; --cat-s:.75;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1a1a1a;overflow:hidden}
+body{font-family:"Courier Prime",monospace;color:var(--ink)}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1200px;transform-origin:center;overflow:hidden}
+
+/* ================= scene ================= */
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.scene stop,.scene path,.scene circle,.scene ellipse,.scene rect{transition:fill 1.5s ease,stop-color 1.5s ease,opacity 1.5s ease}
+.clouds{animation:drift 200s ease-in-out infinite alternate}
+#nightSky{position:absolute;inset:0;pointer-events:none;opacity:var(--stars);transition:opacity 1.5s}
+.twinkle{position:absolute;inset:0;width:100%;height:100%;will-change:opacity;animation:tw var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes tw{from{opacity:.12}to{opacity:1}}
+[data-time="siang"] .twinkle{animation:none} /* bintang tidak terlihat saat siang: jangan buang tenaga GPU */
+.meteor{position:absolute;width:200px;height:2px;border-radius:2px;transform-origin:100% 50%;will-change:transform,opacity;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,244,228,.85) 82%,#fff);filter:drop-shadow(0 0 5px rgba(255,236,214,.9));
+  animation:meteor var(--t,1.3s) cubic-bezier(.25,.6,.35,1) forwards}
+@keyframes meteor{0%{opacity:0;transform:rotate(var(--a)) translateX(0) scaleX(.25)}12%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--len)) scaleX(1)}}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+/* angin: gelombang pelan dari kiri ke kanan */
+[data-time="sunset"] .flora{filter:brightness(.92) saturate(.95)} /* siang & sunrise: tanpa filter supaya ringan */
+[data-time="malam"] .flora{filter:brightness(.55) saturate(.6) hue-rotate(-12deg)}
+/* lapisan bergerak dipromosikan ke GPU: digeser/dimiringkan utuh tanpa menggambar ulang isinya */
+.clouds{will-change:transform;overflow:visible}
+.strip{will-change:transform;transform-origin:50% var(--oy);animation:stripSway var(--dur) ease-in-out var(--delay) infinite alternate}
+@keyframes stripSway{from{transform:skewX(-1.6deg)}to{transform:skewX(1.8deg)}}
+.grain-layer{position:absolute;inset:0;pointer-events:none;background:var(--grain);opacity:.3;mix-blend-mode:soft-light}
+.vignette-layer{position:absolute;inset:0;pointer-events:none;opacity:.55;transition:opacity 1.5s;
+  background:radial-gradient(ellipse 75% 75% at 50% 55%,transparent 60%,rgba(59,42,58,.35))}
+[data-time="malam"] .vignette-layer{opacity:1}
+
+/* ================= kucing ================= */
+.cat{cursor:pointer;filter:brightness(var(--cat-b)) saturate(var(--cat-s));transition:filter 1.5s}
+.cat .fb{transform-box:fill-box}
+.breath{transform-origin:50% 100%;animation:breathe 3.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025)}}
+.eye{transform-origin:50% 55%;animation:blink 5.2s infinite}
+#pio .eye{animation-duration:7.3s;animation-delay:-2s}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+.tail-boy{transform-origin:0% 90%;animation:tailBoy 4.2s ease-in-out infinite}
+@keyframes tailBoy{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+.tail-pio{transform-origin:0% 100%;animation:tailPio 6s ease-in-out infinite}
+@keyframes tailPio{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(4deg)}}
+.ear{transform-origin:50% 100%}
+.twitch .ear-r{animation:twitch .5s ease-in-out}
+.twitch .ear-l{animation:twitch .5s ease-in-out .08s}
+@keyframes twitch{0%,100%{transform:rotate(0)}35%{transform:rotate(-12deg)}65%{transform:rotate(6deg)}}
+.head{transform-origin:50% 90%;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.tilt .head{transform:rotate(-12deg)}
+.slow .eye{animation:slowblink 1.6s ease-in-out}
+@keyframes slowblink{0%,100%{transform:scaleY(1)}35%,65%{transform:scaleY(.12)}}
+.heart{animation:rise 1.8s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1.1)}}
+.bubble{position:absolute;padding:6px 14px 8px;background:var(--paper);border-radius:18px 18px 18px 4px;
+  font-family:"Caveat",cursive;font-size:28px;font-weight:600;box-shadow:0 6px 14px var(--shadow-warm);
+  opacity:0;transform:translateY(8px) scale(.9);transition:.3s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.bubble.on{opacity:1;transform:none}
+
+#petals{position:absolute;inset:0;pointer-events:none}
+.rive-cat{position:absolute;cursor:pointer;filter:brightness(var(--cat-b)) saturate(var(--cat-s));transition:filter 1.5s}
+
+/* ================= widget dasar ================= */
+/* .widgets sengaja tanpa filter/opacity: itu akan memutus kaca dari scene di belakangnya.
+   Peredupan malam dipasang per widget kertas. */
+.widgets{position:absolute;inset:0;pointer-events:none}
+.widgets>*{pointer-events:auto}
+.cal,.folder{filter:brightness(var(--widget-dim));transition:filter 1.5s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+.w{position:absolute;transform:var(--rot);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.w:hover{transform:var(--rot) translateY(-3px)}
+.paper{background:var(--paper);border-radius:3px;
+  box-shadow:0 1px 1px rgba(92,58,52,.12),0 10px 22px -6px var(--shadow-warm),0 2px 6px -2px var(--shadow-warm)}
+.paper::after,.grainy::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.22;mix-blend-mode:multiply;pointer-events:none;border-radius:inherit}
+.soft{color:var(--ink-soft)}
+
+/* jam: awan berjahit (seperti referensi papan gabus) */
+/* jam: kartu label kertas dengan sudut berlekuk, isi lega dan rata kiri */
+.clock{left:104px;top:56px;--rot:rotate(-2deg);
+  filter:drop-shadow(0 12px 16px var(--shadow-warm)) drop-shadow(0 1px 1px rgba(92,58,52,.15)) brightness(var(--widget-dim));
+  transition:filter 1.5s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+.clock-card{position:relative;padding:30px 92px 34px 50px;background:#fdf4f1;--n:16px;
+  -webkit-mask:radial-gradient(circle at 0 0,#0000 var(--n),#000 calc(var(--n) + .5px)) top left/51% 51% no-repeat,
+       radial-gradient(circle at 100% 0,#0000 var(--n),#000 calc(var(--n) + .5px)) top right/51% 51% no-repeat,
+       radial-gradient(circle at 0 100%,#0000 var(--n),#000 calc(var(--n) + .5px)) bottom left/51% 51% no-repeat,
+       radial-gradient(circle at 100% 100%,#0000 var(--n),#000 calc(var(--n) + .5px)) bottom right/51% 51% no-repeat;
+  mask:radial-gradient(circle at 0 0,#0000 var(--n),#000 calc(var(--n) + .5px)) top left/51% 51% no-repeat,
+       radial-gradient(circle at 100% 0,#0000 var(--n),#000 calc(var(--n) + .5px)) top right/51% 51% no-repeat,
+       radial-gradient(circle at 0 100%,#0000 var(--n),#000 calc(var(--n) + .5px)) bottom left/51% 51% no-repeat,
+       radial-gradient(circle at 100% 100%,#0000 var(--n),#000 calc(var(--n) + .5px)) bottom right/51% 51% no-repeat}
+.clock-card::before{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(217,98,127,.32);border-radius:10px;pointer-events:none}
+.clock .day{font-family:"Caveat",cursive;font-size:40px;font-weight:600;line-height:1;color:#a8706a;transform:rotate(-3deg);transform-origin:left bottom;
+  display:inline-block;position:relative;margin-left:4px}
+.clock .day::after{content:"";position:absolute;left:2px;right:-6px;bottom:-5px;height:7px;opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 7' preserveAspectRatio='none'%3E%3Cpath d='M1 5 C25 1 55 2 99 3' fill='none' stroke='%23d9627f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.clock .time{position:relative;display:flex;align-items:baseline;margin-top:4px;
+  font-family:"Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;font-weight:650;font-size:132px;line-height:.95;font-variant-numeric:tabular-nums}
+.clock .dg{display:inline-block;width:.6em;text-align:center}
+.clock .colon{display:inline-block;width:.3em;text-align:center;color:#c9a79f;transform:translateY(-.06em)}
+.clock .sec{position:absolute;left:100%;bottom:.14em;margin-left:12px;white-space:nowrap;font-size:34px;font-weight:450;color:var(--ink-soft)}
+.clock .date{margin-top:12px;display:flex;align-items:baseline;gap:7px;
+  font-family:"Fraunces",serif;font-style:italic;font-variation-settings:"SOFT" 100,"opsz" 24;font-size:23px;color:var(--ink)}
+.clock .date #dnum{font-style:normal;font-weight:650}
+.clock .date .yr{font-family:"Courier Prime",monospace;font-style:normal;font-size:14px;color:var(--ink-soft);margin-left:6px;padding:2px 7px;border:1px solid rgba(138,114,104,.35);border-radius:3px}
+
+/* cuaca: perangko + cap pos */
+.stamp{left:700px;top:118px;width:172px;padding:10px;--rot:rotate(5deg);
+  background:radial-gradient(circle,transparent 5px,var(--paper) 5.5px) -7px -7px/14px 14px;
+  filter:drop-shadow(0 8px 10px var(--shadow-warm)) brightness(var(--widget-dim))}
+.stamp-in{position:relative;background:var(--paper);border:1.5px solid var(--paper-shade);padding:10px 10px 12px;text-align:center}
+.stamp-sky{height:90px;border-radius:2px;background:linear-gradient(var(--sky-top),var(--sky-mid) 60%,var(--sky-glow));position:relative;overflow:hidden}
+.stamp .temp{font-family:"Fraunces",serif;font-size:46px;font-weight:600;line-height:1;margin-top:10px}
+.stamp .city{font-size:14px;margin-top:6px}
+.stamp .cond{font-size:12px;color:var(--ink-soft)}
+.postmark{position:absolute;right:-46px;bottom:18px;width:92px;height:92px;opacity:.45;transform:rotate(-14deg);pointer-events:none}
+
+/* quote: struk */
+.receipt-w{left:940px;top:62px;--rot:rotate(-1.5deg);filter:drop-shadow(0 10px 12px var(--shadow-warm)) drop-shadow(0 1px 1px rgba(92,58,52,.12)) brightness(var(--widget-dim))}
+.receipt{position:relative;width:350px;padding:30px 28px 30px;background:var(--paper);--s:8px;
+  -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--s)) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--s)) 51% repeat-x;
+  mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--s)) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--s)) 51% repeat-x}
+.receipt-w{cursor:pointer}
+.receipt .head{display:flex;align-items:baseline;gap:10px;font-size:12px;border-bottom:1.5px dashed var(--paper-shade);padding-bottom:10px}
+.receipt .head .lbl{color:#c2577a;font-weight:700}
+.receipt .head .no{color:#b08a5a}
+.receipt .head .dt{margin-left:auto;color:#6f8db3;font-weight:700;padding:1px 6px;border:1.2px solid rgba(111,141,179,.45);border-radius:3px;transform:rotate(-3deg)}
+.receipt .qmark{position:absolute;left:16px;top:54px;font-family:"Fraunces",serif;font-size:72px;line-height:1;color:#f1b6c5;pointer-events:none}
+.receipt blockquote{position:relative;font-size:18.5px;line-height:1.5;margin:18px 0 6px;padding-left:14px;color:var(--ink)}
+.receipt blockquote mark{color:inherit;padding:0 2px;background:linear-gradient(transparent 52%,var(--hl,rgba(249,214,110,.7)) 52%,var(--hl,rgba(249,214,110,.7)) 92%,transparent 92%)}
+.receipt cite{display:block;font-style:normal;text-align:right;font-family:"Caveat",cursive;font-size:27px;font-weight:600;color:#a8706a;transform:rotate(-2deg)}
+.receipt .foot{margin-top:8px;text-align:center;font-size:11px;color:#b08a5a}
+.barcode{height:26px;margin-top:16px;opacity:.55;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 9px,var(--ink) 9px 12px,transparent 12px 14px)}
+
+/* kalender: spiral + gingham */
+.cal{left:1484px;top:58px;width:340px;--rot:rotate(2deg)}
+.spiral{position:absolute;left:18px;right:18px;top:-12px;height:24px;display:flex;justify-content:space-between;z-index:2}
+.spiral i{width:9px;height:24px;border-radius:5px;background:linear-gradient(90deg,#9a8f8a,#e9e3df 45%,#8c817c);box-shadow:0 2px 2px rgba(0,0,0,.18)}
+.cal-head{height:78px;padding:22px 22px 14px;border-radius:3px 3px 0 0;
+  background:repeating-linear-gradient(0deg,rgba(244,201,211,.5) 0 12px,transparent 12px 24px),repeating-linear-gradient(90deg,rgba(244,201,211,.5) 0 12px,transparent 12px 24px),#fffafa}
+.cal-head span{display:inline-block;background:var(--paper);padding:4px 12px 6px;font-family:"Fraunces",serif;font-size:24px;font-weight:600;box-shadow:0 2px 4px rgba(92,58,52,.08)}
+.cal-body{padding:16px 20px 22px;border-top:1.5px dashed var(--paper-shade)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;text-align:center;font-size:17px}
+.cal-grid .dow{font-size:13px;color:var(--ink-soft);padding-bottom:4px}
+.cal-grid .muted{color:#cdbfb5}
+.cal-grid .today{position:relative;color:var(--rose);font-weight:700}
+.cal-grid .today svg{position:absolute;left:50%;top:50%;width:40px;height:34px;transform:translate(-50%,-50%) rotate(-8deg);overflow:visible}
+/* tanggal merah: libur & Minggu merah tegas, cuti bersama merah pudar, peringatan bertitik */
+:root{--red:#cf4a43;--red-soft:#e3958b;--imp:#b08a5a}
+.cal-grid>div{position:relative}
+.cal-grid .sun,.cal-grid .hol{color:var(--red)}
+.cal-grid .hol{font-weight:700}
+.cal-grid .cuti{color:var(--red-soft);font-weight:700}
+.cal-grid .imp::after{content:"";position:absolute;left:50%;bottom:-3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--imp)}
+.cal-grid .muted{color:#cdbfb5 !important}
+.cal-grid .today{color:var(--rose)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-head #calTitle{white-space:nowrap;font-size:21px;padding:4px 10px 6px}
+.cal-year{display:flex;align-items:center;gap:6px;font:12px "Courier Prime",monospace;color:var(--ink);background:var(--paper);border:1px dashed rgba(217,98,127,.5);border-radius:3px;padding:5px 9px;cursor:pointer;box-shadow:0 2px 4px rgba(92,58,52,.08)}
+.cal-year:hover{background:#fff}
+.cal-year i{width:11px;height:11px;background:
+  linear-gradient(var(--ink),var(--ink)) 0 0/4px 4px no-repeat,linear-gradient(var(--ink),var(--ink)) 100% 0/4px 4px no-repeat,
+  linear-gradient(var(--ink),var(--ink)) 0 100%/4px 4px no-repeat,linear-gradient(var(--red),var(--red)) 100% 100%/4px 4px no-repeat;opacity:.8}
+.cal-notes{padding:12px 22px 18px;border-top:1.5px dashed var(--paper-shade)}
+.notes-h{font-family:"Fraunces",serif;font-style:italic;font-size:15px;color:var(--ink-soft);margin-bottom:6px}
+.notes-empty{font-size:12.5px;color:var(--ink-soft);line-height:1.4}
+.cal-notes ul,.year-side ul{list-style:none}
+.cal-notes ul{max-height:148px;overflow:auto;scrollbar-width:thin}
+.cal-notes li b,.year-side li b{white-space:nowrap}
+.cal-notes li{grid-template-columns:minmax(26px,max-content) 1fr !important;column-gap:10px !important}
+.cal-notes li,.year-side li{display:grid;grid-template-columns:44px 1fr;align-items:baseline;gap:6px;padding:3px 0;font-size:13px;line-height:1.3}
+.cal-notes li b,.year-side li b{font-family:"Fraunces",serif;font-size:16px}
+.cal-notes li.libur b,.year-side li.libur b{color:var(--red)}
+.cal-notes li.cuti b,.year-side li.cuti b{color:var(--red-soft)}
+.cal-notes li.penting b{color:var(--imp)}
+.cal-notes li em,.year-side li em{display:block;font-style:normal;font-size:11px;color:var(--ink-soft)}
+.cal-back{margin-top:8px;font:12px "Courier Prime",monospace;color:var(--rose);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted}
+
+/* ===== kalender setahun ===== */
+.yearview{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(60,40,48,.3);backdrop-filter:blur(3px)}
+.yearview[hidden]{display:none}
+.year-sheet{position:relative;width:1600px;display:grid;grid-template-columns:1fr 330px;gap:40px;padding:38px 44px 34px;background:var(--paper);border-radius:4px;
+  box-shadow:0 30px 60px -20px rgba(60,30,40,.45),0 2px 6px rgba(60,30,40,.15)}
+.year-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.year-head h2{font-family:"Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;font-size:52px;font-weight:650;line-height:1}
+.yr-nav{width:38px;height:38px;border-radius:50%;border:1px solid rgba(138,114,104,.35);background:none;font:24px "Fraunces",serif;color:var(--ink);cursor:pointer;line-height:1}
+.yr-nav:hover{background:#fff}
+.year-hint{margin-left:auto;font-family:"Caveat",cursive;font-size:22px;color:#a8706a}
+.year-months{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 26px}
+.ym{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;text-align:left;background:none;border:1px solid transparent;border-radius:6px;padding:10px 12px 12px;cursor:pointer;font:inherit;color:inherit}
+.ym:hover{background:#fff;border-color:rgba(217,98,127,.25)}
+.ym.now{border:1.5px dashed rgba(217,98,127,.5)}
+.ym-name{display:block;font-family:"Fraunces",serif;font-size:21px;font-weight:600;margin-bottom:8px}
+.cal-grid.mini{font-size:14.5px;row-gap:6px}
+.cal-grid.mini .dow{font-size:11px;padding-bottom:2px}
+.cal-grid.mini .today{background:var(--rose);color:#fff;border-radius:50%;width:22px;height:22px;line-height:22px;margin:auto}
+.cal-grid.mini .imp::after{bottom:-2px;width:3px;height:3px;margin-left:-1.5px}
+.legend{display:flex;gap:22px;margin-top:20px;font-size:12.5px;color:var(--ink-soft)}
+.legend span{display:flex;align-items:center;gap:7px}
+.lg{display:inline-block;width:11px;height:11px;border-radius:3px}
+.lg.hol{background:var(--red)}.lg.cuti{background:var(--red-soft)}.lg.imp{width:6px;height:6px;border-radius:50%;background:var(--imp)}
+.lg.today{border-radius:50%;background:var(--rose)}
+.year-side{border-left:1.5px dashed var(--paper-shade);padding-left:30px;display:flex;flex-direction:column}
+.side-h{font-family:"Fraunces",serif;font-size:26px;font-weight:600}
+.side-sub{font-size:12px;color:var(--ink-soft);margin:2px 0 12px}
+.year-side li{grid-template-columns:62px 1fr;font-size:13px;padding:4px 0}
+.year-side li b{font-size:14px}
+.year-close{margin-top:auto;align-self:flex-end;font:14px "Courier Prime",monospace;color:var(--paper);background:var(--ink);border:0;border-radius:18px;padding:9px 22px;cursor:pointer}
+
+/* tugas: kertas pink dengan sudut terlipat + klip */
+.todo-w{filter:drop-shadow(0 10px 12px var(--shadow-warm)) drop-shadow(0 1px 1px rgba(92,58,52,.12)) brightness(var(--widget-dim))}
+.todo{position:relative;width:340px;padding:28px 26px 26px 30px;
+  background:repeating-linear-gradient(180deg,transparent 0 37px,rgba(217,98,127,.16) 37px 38px) 0 66px/100% calc(100% - 100px) no-repeat,#fdf1f1;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%)}
+.fold{position:absolute;right:0;bottom:0;width:34px;height:34px;background:linear-gradient(135deg,#f0cfd6 0 50%,transparent 50%)}
+.todo h3{font-family:"Fraunces",serif;font-size:28px;font-weight:600;height:52px}
+.todo ul{list-style:none}
+.todo li{display:flex;align-items:baseline;gap:12px;min-height:38px;line-height:38px;font-family:"Caveat",cursive;font-size:25px;font-weight:500;cursor:pointer}
+.todo li .box{flex:none;width:16px;height:16px;border:1.8px solid var(--ink);border-radius:3px 2px 4px 2px;transform:translateY(1px)}
+.todo li .t{flex:1;min-width:0;line-height:1.15;padding:8px 0 6px}
+.todo li.done .t{color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:1.5px}
+.todo li.done .box{background:var(--ink-soft);border-color:var(--ink-soft)}
+.todo li .due{flex:none;font-family:"Courier Prime",monospace;font-size:13px;color:var(--ink-soft);white-space:nowrap}
+.todo li .due.now{color:var(--rose);font-weight:700}
+.todo .add{font-family:"Caveat",cursive;font-size:24px;height:38px;border:0;background:none;width:100%;outline:none;color:var(--ink)}
+.todo .add::placeholder{color:#c0a8a6}
+.clip{position:absolute;left:44px;top:-18px;width:34px;height:52px;z-index:2;transform:rotate(-8deg)}
+
+/* folder kraft dengan kertas mengintip */
+.folder{left:1212px;top:800px;width:270px;--rot:rotate(3deg)}
+.folder .sheet{position:absolute;left:14px;right:22px;top:20px;height:60px;background:var(--paper);border-radius:2px;transform:rotate(-3deg);box-shadow:0 1px 3px rgba(92,58,52,.15)}
+.folder .sheet.b{left:30px;right:10px;top:14px;background:#fdeff2;transform:rotate(2deg)}
+.folder .tab{position:relative;width:128px;height:32px;background:linear-gradient(#ddbf92,var(--kraft));border-radius:8px 14px 0 0;padding:7px 16px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.folder .body{position:relative;background:linear-gradient(170deg,#ddbf92,var(--kraft) 40%,#cfab7a);border-radius:0 6px 6px 6px;padding:18px 20px 18px;
+  box-shadow:0 1px 1px rgba(92,58,52,.15),0 12px 22px -6px var(--shadow-warm),inset 0 1px 0 rgba(255,255,255,.35)}
+.folder .ttl{font-family:"Fraunces",serif;font-size:24px;font-weight:600;margin-bottom:8px}
+.folder a{display:block;color:var(--ink);text-decoration:none;font-size:15.5px;padding:5px 10px;margin:0 -10px;border-radius:3px}
+.folder a:hover{background:rgba(251,246,238,.5)}
+
+/* ================= kaca: hanya pomodoro + musik ================= */
+/* Liquid glass ala Apple: jernih (blur tipis), membiaskan scene di tepinya (displacement map
+   per bentuk, dibuat di JS), tepi bercahaya, dan sedikit tint dari sampul album. */
+.glass{position:absolute;color:var(--ink);isolation:isolate;--tint:rgba(255,255,255,0);--glass-sat:1.7;--glass-bri:1.05;
+  background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.07) 55%,rgba(255,255,255,.16)),linear-gradient(var(--tint),var(--tint));
+  backdrop-filter:blur(4px) saturate(1.7) brightness(1.05);-webkit-backdrop-filter:blur(4px) saturate(1.7) brightness(1.05);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.3),inset 0 0 24px rgba(255,255,255,.2),
+    0 18px 36px -14px rgba(80,50,70,.38),0 2px 6px rgba(80,50,70,.12);
+  transition:transform .35s cubic-bezier(.3,1.4,.5,1),background 1.2s}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.25) 28%,rgba(255,255,255,.04) 52%,rgba(255,255,255,.18) 78%,rgba(255,255,255,.7));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass::after{content:"";position:absolute;inset:2px;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 38%)}
+[data-time="malam"] .glass{color:#f6eee6;--glass-sat:1.1;--glass-bri:.92;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(20,18,40,.14) 55%,rgba(255,255,255,.07)),linear-gradient(var(--tint),var(--tint));
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 24px rgba(180,160,255,.1),0 18px 36px -14px rgba(0,0,0,.55)}
+[data-time="malam"] .glass .soft{color:#cfc3d8}
+[data-time="malam"] .glass::after{opacity:.4}
+
+/* pomodoro: gelembung bulat */
+.pomo{left:168px;top:388px;width:300px;height:300px;border-radius:50%;--rot:rotate(0)}
+.pomo .ring{position:absolute;inset:26px}
+.pomo .ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.pomo .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:46px}
+.pomo .t .lbl{font-size:13px;letter-spacing:.02em}
+.pomo .t b{font-family:"Fraunces",serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:60px;font-weight:600;line-height:1;margin:4px 0 2px}
+.pomo .dots{display:flex;gap:6px}
+.pomo .dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.22}
+.pomo .dots i.on{opacity:.8}
+.pomo .ctrls{position:absolute;left:50%;bottom:50px;transform:translateX(-50%);display:flex;gap:10px}
+/* tombol di atas kaca: ikon saja (bukan kaca di atas kaca); hanya tombol utama yang padat */
+.btn{width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:scale(1.08);background:rgba(255,255,255,.28)}
+.btn.main{width:50px;background:var(--ink);color:var(--paper);border-radius:19px;box-shadow:0 4px 10px rgba(60,40,40,.22)}
+.btn.main:hover{background:var(--ink)}
+.btn svg{width:16px;height:16px;fill:currentColor}
+[data-time="malam"] .btn:hover{background:rgba(255,255,255,.14)}
+[data-time="malam"] .btn.main{background:#f6eee6;color:#2b2540}
+
+/* musik: kapsul kaca + piringan berputar saat memutar */
+.music{left:130px;top:770px;width:480px;height:136px;border-radius:68px;padding:14px 26px 14px 14px;display:flex;gap:16px;align-items:center;--rot:rotate(0deg)}
+/* piringan: label tengahnya menampilkan sampul album, dan berputar hanya saat lagu diputar */
+.disc{position:relative;flex:none;width:108px;height:108px}
+.vinyl-wrap{position:absolute;left:0;top:0;width:108px;height:108px;transition:transform .7s cubic-bezier(.3,1.25,.4,1)}
+.vinyl{width:108px;height:108px;border-radius:50%;position:relative;
+  background:radial-gradient(circle,transparent 0 15px,#f6e0d8 15.5px 17px,#2f2629 17.5px 26px,#3b3034 26.5px 33px,#2f2629 33.5px 40px,#3b3034 40.5px 47px,#2a2225 47.5px);
+  box-shadow:0 6px 14px rgba(40,20,30,.3),inset 0 0 0 1px rgba(255,255,255,.06);animation:spin 6s linear infinite;animation-play-state:paused}
+.vinyl .label{position:absolute;left:50%;top:50%;width:31px;height:31px;margin:-15.5px;border-radius:50%;background:#f4c9d3 center/cover}
+.vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 10%,rgba(255,255,255,.18) 14%,transparent 20% 60%,rgba(255,255,255,.12) 64%,transparent 70%)}
+.vinyl::before{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#2a2225;z-index:1}
+.music.playing .vinyl{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.track{flex:1;min-width:0}
+.track .src{font-size:12px}
+.track .ttl{font-family:"Fraunces",serif;font-size:22px;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track .art{font-size:13px}
+.track .row{display:flex;align-items:center;gap:12px;margin-top:8px}
+.bar{flex:1;height:4px;border-radius:2px;background:rgba(75,58,51,.15);position:relative}
+[data-time="malam"] .bar{background:rgba(255,255,255,.2)}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:38%;background:currentColor;border-radius:2px}
+.bar i::after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:currentColor}
+.track .ctrls{display:flex;gap:6px}
+.track .btn{width:32px;height:32px}
+.track .btn.main{width:44px;height:32px}
+
+/* bar pratinjau (khusus mockup) */
+.preview{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;gap:10px;padding:0 24px;
+  background:rgba(30,26,28,.55);backdrop-filter:blur(8px);color:#f4ece4;font-size:13px;z-index:10}
+.preview button{font:inherit;color:inherit;background:transparent;border:1px solid rgba(244,236,228,.35);border-radius:4px;padding:5px 12px;cursor:pointer}
+.preview button[aria-pressed="true"]{background:#f4ece4;color:#2a2224}
+.preview .note{margin-left:auto;opacity:.75}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" data-time="siang">
+
+<svg class="scene" id="scene" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--sky-top)"/>
+      <stop offset=".3" style="stop-color:var(--sky-mid)"/>
+      <stop offset=".5" style="stop-color:var(--sky-glow)"/>
+      <stop offset=".6" style="stop-color:var(--sky-bot)"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--haze)" stop-opacity="0"/>
+      <stop offset=".55" style="stop-color:var(--haze)" stop-opacity=".75"/>
+      <stop offset="1" style="stop-color:var(--haze)" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="puff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--cloud-hi)"/>
+      <stop offset=".45" style="stop-color:var(--cloud)"/>
+      <stop offset="1" style="stop-color:var(--cloud-lo)"/>
+    </linearGradient>
+    <linearGradient id="crest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".42"/>
+      <stop offset=".18" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="foot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".45" stop-color="#1d3a22" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1d3a22" stop-opacity=".22"/>
+    </linearGradient>
+    <radialGradient id="sunglow"><stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/><stop offset=".3" stop-color="#ffd9a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffc0a8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bloom"><stop offset="0" stop-color="#fffaf0" stop-opacity=".9"/><stop offset="1" stop-color="#fff4f0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="moonglow"><stop offset="0" stop-color="#fbf3dc" stop-opacity=".45"/><stop offset="1" stop-color="#fbf3dc" stop-opacity="0"/></radialGradient>
+    <filter id="paint" x="-15%" y="-30%" width="130%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="30" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="1.6"/>
+    </filter>
+    <filter id="edge" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9"/>
+    </filter>
+    <filter id="dof"><feGaussianBlur stdDeviation="2.6"/></filter>
+    <filter id="cloudbody" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="18"/></filter>
+    <!-- tekstur sapuan kuas: tepi goresan sedikit bergerigi + garis-garis bulu kuas mendatar -->
+    <filter id="brush" x="-10%" y="-40%" width="120%" height="180%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.08" numOctaves="3" seed="3" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="12" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.13" numOctaves="3" seed="11" result="bristle"/>
+      <feColorMatrix in="bristle" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2 -0.28" result="bristleA"/>
+      <feComposite in="shape" in2="bristleA" operator="in" result="dry"/>
+      <feGaussianBlur in="shape" stdDeviation="4.5" result="bodyBlur"/>
+      <feColorMatrix in="bodyBlur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .8 0" result="body"/>
+      <feGaussianBlur in="dry" stdDeviation="1.3" result="dryS"/>
+      <feMerge><feMergeNode in="body"/><feMergeNode in="dryS"/></feMerge>
+    </filter>
+    <filter id="brushHi" x="-10%" y="-40%" width="120%" height="180%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.08" numOctaves="2" seed="5" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="8" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.01 0.11" numOctaves="3" seed="17" result="bristle"/>
+      <feColorMatrix in="bristle" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.8 -0.3" result="bristleA"/>
+      <feComposite in="shape" in2="bristleA" operator="in" result="dry"/>
+      <feGaussianBlur in="dry" stdDeviation="1.8"/>
+    </filter>
+    <filter id="mwblur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="mistblur" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
+    <radialGradient id="hglow"><stop offset="0" style="stop-color:var(--glow-col)" stop-opacity=".95"/><stop offset=".45" style="stop-color:var(--glow-col)" stop-opacity=".45"/><stop offset="1" style="stop-color:var(--glow-col)" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mountFar" gradientUnits="userSpaceOnUse" x1="0" y1="470" x2="0" y2="690"><stop offset="0" style="stop-color:var(--mount-lit)"/><stop offset=".75" style="stop-color:var(--mount-far)"/></linearGradient>
+    <linearGradient id="mountNear" gradientUnits="userSpaceOnUse" x1="0" y1="540" x2="0" y2="700"><stop offset="0" style="stop-color:var(--mount-lit)"/><stop offset=".6" style="stop-color:var(--mount)"/></linearGradient>
+    <filter id="raysoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0" stop-opacity=".55"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx=".5" cy=".55" r=".75">
+      <stop offset=".6" stop-color="#3b2a3a" stop-opacity="0"/><stop offset="1" stop-color="#3b2a3a" stop-opacity=".35"/>
+    </radialGradient>
+    <linearGradient id="treeShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#14301c" stop-opacity=".28"/>
+    </linearGradient>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+
+  <rect width="1920" height="1200" fill="url(#sky)"/>
+  <!-- langit malam statis: bima sakti, bintang kecil, rasi -->
+  <g style="opacity:var(--stars)">
+    <g id="milkyway" filter="url(#mwblur)" opacity=".55"></g>
+    <g id="stars"></g>
+    <g id="constellations" opacity=".35"></g>
+  </g>
+  <circle cx="380" cy="120" r="520" fill="url(#bloom)" style="opacity:var(--bloom)"/>
+  <!-- cahaya hangat di horizon, di belakang gunung (seperti referensi) -->
+  <ellipse cx="960" cy="610" rx="1050" ry="300" fill="url(#hglow)" style="opacity:var(--glow-o)"/>
+  <g style="opacity:var(--moon)">
+    <circle cx="1060" cy="430" r="140" fill="url(#moonglow)"/>
+    <mask id="crescent"><circle cx="1060" cy="430" r="34" fill="#fff"/><circle cx="1076" cy="421" r="30" fill="#000"/></mask>
+    <circle cx="1060" cy="430" r="34" fill="#fbf3dc" mask="url(#crescent)"/>
+  </g>
+  <g style="opacity:var(--sun)">
+    <circle cx="960" cy="610" r="320" fill="url(#sunglow)"/>
+    <circle cx="960" cy="610" r="44" fill="#fff3d6"/>
+  </g>
+
+</svg>
+
+<!-- bintang berkelip dan meteor: lapisan HTML sendiri, hanya terlihat saat malam -->
+<div id="nightSky" aria-hidden="true"></div>
+
+<!-- awan: lapisan sendiri, digeser utuh oleh GPU (tidak digambar ulang) -->
+<svg class="scene clouds" id="cloudLayer" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g id="cloudBody" filter="url(#cloudbody)"></g>
+  <g id="streaks" filter="url(#brush)"></g>
+  <g id="clouds" filter="url(#brush)"></g>
+  <g id="cloudHi" filter="url(#brushHi)"></g>
+</svg>
+
+<!-- daratan: diam, cukup digambar sekali (dan saat ganti waktu) -->
+<svg class="scene" id="land" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g id="rays" style="opacity:calc(var(--bloom) * .9)"></g>
+  <g id="mountains"></g>
+  <rect y="540" width="1920" height="170" fill="url(#haze)"/>
+  <g id="mist" filter="url(#mistblur)" style="opacity:var(--mist-o)"></g>
+
+  <g id="hills" filter="url(#edge)">
+    <g><path id="hA" style="fill:var(--hill-a)" d="M0 652 C260 618 520 668 780 648 C1040 628 1320 672 1580 646 C1740 630 1860 638 1920 646 L1920 1200 L0 1200Z"/><use href="#hA" fill="url(#crest)"/></g>
+    <g id="farTrees"></g>
+    <g><path id="hB" style="fill:var(--hill-b)" d="M0 706 C220 664 500 702 760 772 C930 818 1060 872 1150 962 L1150 1200 L0 1200Z"/><use href="#hB" fill="url(#crest)"/><use href="#hB" fill="url(#foot)"/></g>
+    <g><path id="hC" style="fill:var(--hill-c)" d="M1920 684 C1700 692 1440 732 1200 802 C1000 862 860 952 780 1200 L1920 1200Z"/><use href="#hC" fill="url(#crest)"/><use href="#hC" fill="url(#foot)"/></g>
+    <g id="ridges"></g>
+    <g id="strokes"></g>
+    <g id="speckles" class="flora"></g>
+    <g id="trees"></g>
+    <g><path id="hD" style="fill:var(--hill-d)" d="M0 884 C280 846 560 904 880 952 C1180 998 1500 918 1920 894 L1920 1200 L0 1200Z"/><use href="#hD" fill="url(#crest)"/></g>
+  </g>
+</svg>
+
+<!-- pita-pita bunga dibuat oleh JS: yang di belakang kucing disisipkan sebelum lapisan ini, yang di depan sesudahnya -->
+<svg class="scene" id="catLayer" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <!-- Boy: domestik putih krem, ramping, ujung telinga peach, mata biru -->
+  <g id="boy" class="cat" transform="translate(700 878) scale(1.45)">
+    <ellipse cx="62" cy="146" rx="54" ry="8" fill="#2d3b22" opacity=".16"/>
+    <g class="fb tail-boy"><path d="M86 140 C122 142 132 112 114 98 C108 93 102 98 108 104 C118 114 110 130 86 130Z" fill="#f3ebe0" stroke="#d8c9b9" stroke-width="1.5"/>
+      <path d="M112 100 C116 104 118 110 116 116" fill="none" stroke="#efd5c3" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="fb breath">
+      <path d="M30 142 C20 112 28 80 60 74 C92 80 100 112 90 142Z" fill="#f9f4ec" stroke="#d8c9b9" stroke-width="1.5"/>
+      <path d="M40 100 C46 92 54 88 60 88 C66 88 74 92 80 100" fill="none" stroke="#ece2d6" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="42" y="112" width="14" height="32" rx="7" fill="#fbf7f1" stroke="#d8c9b9" stroke-width="1.5"/>
+      <rect x="64" y="112" width="14" height="32" rx="7" fill="#fbf7f1" stroke="#d8c9b9" stroke-width="1.5"/>
+      <g class="fb head">
+        <g class="fb ear ear-l"><path d="M28 38 L32 4 L56 26Z" fill="#f6eee3" stroke="#d8c9b9" stroke-width="1.5" stroke-linejoin="round"/><path d="M34 30 L35 12 L48 26Z" fill="#f2c6b0"/></g>
+        <g class="fb ear ear-r"><path d="M92 38 L88 4 L64 26Z" fill="#f6eee3" stroke="#d8c9b9" stroke-width="1.5" stroke-linejoin="round"/><path d="M86 30 L85 12 L72 26Z" fill="#f2c6b0"/></g>
+        <ellipse cx="60" cy="50" rx="35" ry="30" fill="#fbf7f1" stroke="#d8c9b9" stroke-width="1.5"/>
+        <path d="M46 25 C54 21 66 21 74 25" fill="none" stroke="#f0dccb" stroke-width="3" stroke-linecap="round"/>
+        <g class="fb eye"><ellipse cx="46" cy="50" rx="5.5" ry="6.5" fill="#86b9de"/><g class="pupil"><ellipse cx="46" cy="51" rx="2" ry="4.5" fill="#2f3a4a"/><circle cx="47.5" cy="48" r="1.4" fill="#fff"/></g></g>
+        <g class="fb eye"><ellipse cx="74" cy="50" rx="5.5" ry="6.5" fill="#86b9de"/><g class="pupil"><ellipse cx="74" cy="51" rx="2" ry="4.5" fill="#2f3a4a"/><circle cx="75.5" cy="48" r="1.4" fill="#fff"/></g></g>
+        <path d="M56.5 60 L63.5 60 L60 64Z" fill="#eaa1a6"/>
+        <path d="M60 64 C59 68 55 69 53 67 M60 64 C61 68 65 69 67 67" fill="none" stroke="#b79b8c" stroke-width="1.3" stroke-linecap="round"/>
+        <ellipse cx="38" cy="61" rx="6" ry="3.5" fill="#f6c9c4" opacity=".55"/><ellipse cx="82" cy="61" rx="6" ry="3.5" fill="#f6c9c4" opacity=".55"/>
+        <path d="M36 62 L14 58 M36 65 L15 67 M84 62 L106 58 M84 65 L105 67" stroke="#d8c9b9" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Pio: bulu panjang putih-oren, belang putih di dahi, mata amber, rebahan -->
+  <g id="pio" class="cat" transform="translate(905 928) scale(1.45)">
+    <ellipse cx="104" cy="122" rx="98" ry="9" fill="#2d3b22" opacity=".16"/>
+    <g class="fb tail-pio"><path d="M176 116 C214 112 214 76 190 70 C182 68 178 76 186 80 C198 88 192 104 172 104Z" fill="#e59a52" stroke="#c97f3c" stroke-width="1.5"/>
+      <path d="M192 76 C200 82 202 92 198 100" fill="none" stroke="#f0b072" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="fb breath">
+      <path d="M30 120 C16 92 44 58 104 56 C160 56 192 84 182 120Z" fill="#fcf8f2" stroke="#ddd0c2" stroke-width="1.5"/>
+      <path d="M92 58 C130 52 172 66 184 98 C166 84 140 80 112 84 C100 74 94 66 92 58Z" fill="#e8a05a"/>
+      <path d="M118 70 C136 66 156 72 168 84 M124 82 C146 78 166 86 178 100" fill="none" stroke="#d98a45" stroke-width="2" stroke-linecap="round"/>
+      <path d="M34 120 C30 108 36 98 44 100 C42 92 52 86 58 92 C60 84 72 82 76 90 C82 84 92 88 92 96 C98 94 104 102 100 112 L100 120Z" fill="#fffdf9" stroke="#ddd0c2" stroke-width="1.2"/>
+      <ellipse cx="54" cy="122" rx="14" ry="7" fill="#fffdf9" stroke="#ddd0c2" stroke-width="1.2"/>
+      <ellipse cx="84" cy="122" rx="14" ry="7" fill="#fffdf9" stroke="#ddd0c2" stroke-width="1.2"/>
+      <g class="fb head">
+        <g class="fb ear ear-l"><path d="M30 44 L28 8 L58 28Z" fill="#e59a52" stroke="#c97f3c" stroke-width="1.5" stroke-linejoin="round"/><path d="M34 36 L33 16 L50 28Z" fill="#f4c2b4"/><path d="M33 18 l-3 -6 M37 22 l-4 -4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></g>
+        <g class="fb ear ear-r"><path d="M100 44 L102 8 L72 28Z" fill="#e59a52" stroke="#c97f3c" stroke-width="1.5" stroke-linejoin="round"/><path d="M96 36 L97 16 L80 28Z" fill="#f4c2b4"/><path d="M97 18 l3 -6 M93 22 l4 -4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></g>
+        <circle cx="65" cy="54" r="38" fill="#fcf8f2" stroke="#ddd0c2" stroke-width="1.5"/>
+        <path d="M30 46 C32 26 48 18 60 17 C60 30 58 42 54 52 C46 54 36 52 30 46Z" fill="#e8a05a"/>
+        <path d="M100 46 C98 26 82 18 70 17 C70 30 72 42 76 52 C84 54 94 52 100 46Z" fill="#e8a05a"/>
+        <path d="M36 74 C30 82 34 92 44 90 M94 74 C100 82 96 92 86 90" fill="none" stroke="#ddd0c2" stroke-width="1.4" stroke-linecap="round"/>
+        <g class="fb eye"><ellipse cx="50.5" cy="55" rx="5.5" ry="5" fill="#d0943a"/><g class="pupil"><ellipse cx="50.5" cy="55.5" rx="1.8" ry="3.6" fill="#3b2617"/><circle cx="52" cy="53" r="1.2" fill="#fff"/></g><path d="M44.5 52.5 C48 49.5 53 49.5 56.5 52.5" fill="none" stroke="#5a3a22" stroke-width="1.8" stroke-linecap="round"/></g>
+        <g class="fb eye"><ellipse cx="79.5" cy="55" rx="5.5" ry="5" fill="#d0943a"/><g class="pupil"><ellipse cx="79.5" cy="55.5" rx="1.8" ry="3.6" fill="#3b2617"/><circle cx="81" cy="53" r="1.2" fill="#fff"/></g><path d="M73.5 52.5 C77 49.5 82 49.5 85.5 52.5" fill="none" stroke="#5a3a22" stroke-width="1.8" stroke-linecap="round"/></g>
+        <path d="M61.5 64 L68.5 64 L65 68Z" fill="#d98a7e"/>
+        <path d="M65 68 C64 72 60 73 58 71 M65 68 C66 72 70 73 72 71" fill="none" stroke="#b79b8c" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M40 66 L16 62 M40 69 L17 72 M90 66 L114 62 M90 69 L113 72" stroke="#ddd0c2" stroke-width="1"/>
+      </g>
+    </g>
+    <g id="hearts"></g>
+  </g>
+
+</svg>
+
+<div class="grain-layer" id="grainLayer"></div>
+<div class="vignette-layer"></div>
+<canvas id="petals"></canvas>
+<div class="bubble" id="bubble">meow?</div>
+
+<!-- ================= WIDGET ================= -->
+<div class="widgets">
+
+  <div class="w clock">
+    <div class="clock-card grainy">
+      <div class="day" id="dayname">Selasa</div>
+      <div class="time" aria-live="off">
+        <span id="hh"></span><span class="colon">:</span><span id="mm"></span>
+        <span class="sec" id="sec"></span>
+      </div>
+      <div class="date"><span id="dnum">1</span> <span id="dmon">Desember</span><span class="yr" id="dyr">2026</span></div>
+    </div>
+  </div>
+
+  <div class="w stamp">
+    <div class="stamp-in">
+      <div class="stamp-sky">
+        <svg viewBox="0 0 120 86" width="100%" height="100%">
+          <circle cx="40" cy="34" r="15" fill="#fff4cf"/>
+          <g fill="#fff" opacity=".95"><circle cx="64" cy="54" r="13"/><circle cx="82" cy="47" r="17"/><circle cx="98" cy="56" r="11"/><rect x="58" y="54" width="48" height="14" rx="7"/></g>
+        </svg>
+      </div>
+      <div class="temp">29°</div>
+      <div class="city">Surakarta</div>
+      <div class="cond">berawan · contoh</div>
+      <svg class="postmark" viewBox="0 0 100 100"><g fill="none" stroke="#6c4f5a" stroke-width="2"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="33"/>
+        <path d="M2 40 Q26 32 50 40 T98 40 M2 50 Q26 42 50 50 T98 50 M2 60 Q26 52 50 60 T98 60" opacity=".7"/></g>
+        <text x="50" y="47" text-anchor="middle" font-family="Courier Prime" font-size="11" fill="#6c4f5a" font-weight="700" id="pmDate">01 DES</text>
+        <text x="50" y="60" text-anchor="middle" font-family="Courier Prime" font-size="9" fill="#6c4f5a">2026</text></svg>
+    </div>
+  </div>
+
+  <div class="w receipt-w">
+    <div class="receipt">
+      <div class="head"><span class="lbl">QUOTE HARI INI</span><span class="no" id="rno">No. 335</span><span class="dt" id="rdate">01.12.26</span></div>
+      <span class="qmark" aria-hidden="true">“</span>
+      <blockquote id="qtext"></blockquote>
+      <cite id="qby"></cite>
+      <div class="barcode"></div>
+      <div class="foot">terima kasih sudah bertahan hari ini</div>
+    </div>
+  </div>
+
+  <div class="w cal paper">
+    <div class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="cal-head"><span id="calTitle">Desember 2026</span><button class="cal-year" id="openYear" aria-label="Lihat kalender setahun"><i></i>Setahun</button></div>
+    <div class="cal-body"><div class="cal-grid" id="calgrid"></div></div>
+    <div class="cal-notes" id="calNotes"></div>
+  </div>
+
+  <div class="w todo-w" style="left:1508px;top:560px;--rot:rotate(-1.5deg)">
+    <div class="todo grainy">
+      <h3>Tugas</h3>
+      <ul id="todo">
+        <li><span class="box"></span><span class="t">Laporan praktikum MetNum</span><span class="due now">hari ini 23.59</span></li>
+        <li><span class="box"></span><span class="t">Progress game PBO</span><span class="due">Kamis</span></li>
+        <li class="done"><span class="box"></span><span class="t">Kuis Basis Data</span><span class="due">selesai</span></li>
+      </ul>
+      <input class="add" placeholder="+ tulis tugas baru…" aria-label="Tugas baru">
+      <div class="fold"></div>
+    </div>
+    <svg class="clip" viewBox="0 0 34 52"><path d="M10 40 V10 a7 7 0 0 1 14 0 V44 a10 10 0 0 1 -20 0 V16" fill="none" stroke="#b9aeb0" stroke-width="3" stroke-linecap="round"/><path d="M10 40 V10 a7 7 0 0 1 14 0" fill="none" stroke="#efe8ea" stroke-width="1" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="w folder">
+    <div class="sheet b"></div><div class="sheet"></div>
+    <div class="tab">KULIAH</div>
+    <div class="body grainy">
+      <div class="ttl">Semester 3</div>
+      <a href="#">Basis Data</a><a href="#">DAA</a><a href="#">Matematika Diskrit 2</a>
+      <a href="#">Metode Numerik</a><a href="#">PBO</a><a href="#">Sistem Operasi</a>
+    </div>
+  </div>
+
+  <div class="w glass pomo">
+    <div class="ring">
+      <svg viewBox="0 0 248 248">
+        <circle cx="124" cy="124" r="112" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="7"/>
+        <circle id="arc" cx="124" cy="124" r="112" fill="none" stroke="#d9627f" stroke-width="7" stroke-linecap="round" stroke-dasharray="703.7" stroke-dashoffset="0"/>
+      </svg>
+    </div>
+    <div class="t">
+      <span class="lbl soft">fokus</span>
+      <b id="pomoTime">25:00</b>
+      <div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="ctrls">
+      <button class="btn" aria-label="Ulang"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+      <button class="btn main" id="pomoBtn" aria-label="Mulai"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="btn" aria-label="Lewati"><svg viewBox="0 0 24 24"><path d="M6 6v12l8.5-6zM16 6h2v12h-2z"/></svg></button>
+    </div>
+  </div>
+
+  <div class="w glass music playing" id="music">
+    <div class="disc">
+      <div class="vinyl-wrap"><div class="vinyl"><div class="label" id="vinylLabel"></div></div></div>
+    </div>
+    <div class="track">
+      <div class="src soft">Spotify · sedang diputar</div>
+      <div class="ttl">Judul lagu</div>
+      <div class="art soft">Nama artis</div>
+      <div class="row">
+        <div class="bar"><i></i></div>
+        <div class="ctrls">
+          <button class="btn" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+          <button class="btn main" id="playBtn" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+          <button class="btn" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- kalender setahun -->
+<div class="yearview" id="yearview" role="dialog" aria-modal="true" aria-labelledby="yearTitle" hidden>
+  <div class="year-sheet grainy">
+    <div class="year-main">
+      <div class="year-head">
+        <button class="yr-nav" id="yearPrev" aria-label="Tahun sebelumnya">‹</button>
+        <h2 id="yearTitle">2026</h2>
+        <button class="yr-nav" id="yearNext" aria-label="Tahun berikutnya">›</button>
+        <span class="year-hint">klik bulan untuk membukanya di kalender</span>
+      </div>
+      <div class="year-months" id="yearMonths"></div>
+      <div class="legend">
+        <span><i class="lg hol"></i>libur nasional &amp; Minggu</span>
+        <span><i class="lg cuti"></i>cuti bersama</span>
+        <span><i class="lg imp"></i>hari peringatan</span>
+        <span><i class="lg today"></i>hari ini</span>
+      </div>
+    </div>
+    <aside class="year-side">
+      <div class="side-h">Tanggal merah</div>
+      <div class="side-sub" id="yearCount"></div>
+      <div id="yearList"></div>
+      <button class="year-close" id="yearClose">Tutup</button>
+    </aside>
+  </div>
+</div>
+
+<div class="preview">
+  <span>Pratinjau waktu:</span>
+  <button data-t="sunrise">Sunrise</button><button data-t="siang">Siang</button><button data-t="sunset">Sunset</button><button data-t="malam">Malam</button>
+  <span class="note">Mockup. Cuaca, musik, dan isi tugas masih contoh. Klik Boy atau Pio.</span>
+</div>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const stage = document.getElementById("stage");
+const $ = id => document.getElementById(id);
+const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; };
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pad = n => String(n).padStart(2, "0");
+
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1200); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener("resize", fit); fit();
+
+/* ---------- waktu ---------- */
+const slotFor = h => h >= 5 && h < 7 ? "sunrise" : h >= 7 && h < 17 ? "siang" : h >= 17 && h < 19 ? "sunset" : "malam";
+let pomoRunning = false;
+function syncSleepy() {
+  if (!window.catList) return;
+  const sleepy = stage.dataset.time === "malam" || pomoRunning;
+  for (const c of window.catList) if (c.rive) c.rive.sleepy.value = sleepy;
+}
+function setTime(t) {
+  const changed = stage.dataset.time !== t;
+  stage.dataset.time = t; document.querySelectorAll(".preview button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t)); syncSleepy();
+  if (changed && window.onTimeChange) window.onTimeChange(); // warna rumput di pita bunga ikut waktu
+}
+document.querySelectorAll(".preview button").forEach(b => b.onclick = () => setTime(b.dataset.t));
+setTime(slotFor(new Date().getHours()));
+
+/* ---------- jam ---------- */
+const hari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function tick() {
+  const d = new Date();
+  // setiap digit di kotak selebar tetap, jadi angka yang berganti tidak menggeser angka lain
+  const digits = n => [...pad(n)].map(c => `<span class="dg">${c}</span>`).join("");
+  $("hh").innerHTML = digits(d.getHours());
+  $("mm").innerHTML = digits(d.getMinutes());
+  $("sec").innerHTML = digits(d.getSeconds());
+  $("dayname").textContent = hari[d.getDay()];
+  $("dnum").textContent = d.getDate();
+  $("dmon").textContent = bulan[d.getMonth()];
+  $("dyr").textContent = d.getFullYear();
+}
+tick(); setInterval(tick, 1000);
+(() => { const d = new Date();
+  $("rdate").textContent = `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${String(d.getFullYear()).slice(2)}`;
+  $("rno").textContent = `No. ${Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5)}`;
+  $("pmDate").textContent = `${pad(d.getDate())} ${bulan[d.getMonth()].slice(0, 3).toUpperCase()}`; })();
+
+/* ---------- quote penyemangat mahasiswa: satu per hari, klik struk untuk quote berikutnya ----------
+   [[...]] = bagian yang distabilo. Kutipan bernama hanya yang sumbernya jelas; sisanya dari Boy & Pio. */
+const QUOTES = [
+  ["The beautiful thing about learning is that [[nobody can take it away from you]].", "B.B. King"],
+  ["Education is the passport to the future, for [[tomorrow belongs to those who prepare for it today]].", "Malcolm X"],
+  ["Start where you are. Use what you have. [[Do what you can.]]", "Arthur Ashe"],
+  ["[[Progress, not perfection.]] One page at a time is still a whole chapter by Friday.", "Boy & Pio"],
+  ["Your grade is not your worth. [[Breathe, then begin again.]]", "Boy & Pio"],
+  ["[[Rest is part of the work]], not a break from it.", "Boy & Pio"],
+  ["You have made it through every hard semester so far. [[This one too.]]", "Boy & Pio"],
+  ["Ask the question you think is silly. [[Someone else in the room needed it too.]]", "Boy & Pio"],
+  ["[[Done is better than perfect.]] Submit it, then make it better.", "Boy & Pio"],
+  ["Future you is cheering for [[the 25 minutes you start right now.]]", "Boy & Pio"],
+];
+const HIGHLIGHTS = ["rgba(249,214,110,.7)", "rgba(170,222,190,.75)", "rgba(246,190,208,.75)"];
+let quoteIdx = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % QUOTES.length;
+function showQuote() {
+  const [text, by] = QUOTES[quoteIdx];
+  const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  $("qtext").innerHTML = esc(text).replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>");
+  $("qtext").style.setProperty("--hl", HIGHLIGHTS[quoteIdx % HIGHLIGHTS.length]);
+  $("qby").textContent = `— ${by}`;
+}
+showQuote();
+document.querySelector(".receipt-w").addEventListener("click", () => { quoteIdx = (quoteIdx + 1) % QUOTES.length; showQuote(); });
+
+/* ---------- kalender: tanggal merah, hari penting, dan tampilan setahun ----------
+   Sumber 2026: SKB 3 Menteri No. 1497/2025, 2/2025, 5/2025 (setneg.go.id, 19 Sep 2025).
+   Tahun lain belum diisi; aplikasi asli nanti mengambilnya dari kalender libur Indonesia. */
+const LIBUR = {
+  2026: {
+    libur: [[1,1,"Tahun Baru 2026 Masehi"],[1,16,"Isra Mikraj Nabi Muhammad saw."],[2,17,"Tahun Baru Imlek 2577 Kongzili"],
+      [3,19,"Hari Suci Nyepi (Tahun Baru Saka 1948)"],[3,21,"Idulfitri 1447 H"],[3,22,"Idulfitri 1447 H"],[4,3,"Wafat Yesus Kristus"],
+      [4,5,"Kebangkitan Yesus Kristus (Paskah)"],[5,1,"Hari Buruh Internasional"],[5,14,"Kenaikan Yesus Kristus"],[5,27,"Iduladha 1447 H"],
+      [5,31,"Hari Raya Waisak 2570 BE"],[6,1,"Hari Lahir Pancasila"],[6,16,"Tahun Baru Islam 1448 H"],[8,17,"Proklamasi Kemerdekaan"],
+      [8,25,"Maulid Nabi Muhammad saw."],[12,25,"Kelahiran Yesus Kristus"]],
+    cuti: [[2,16,"Tahun Baru Imlek 2577 Kongzili"],[3,18,"Hari Suci Nyepi"],[3,20,"Idulfitri 1447 H"],[3,23,"Idulfitri 1447 H"],
+      [3,24,"Idulfitri 1447 H"],[5,15,"Kenaikan Yesus Kristus"],[5,28,"Iduladha 1447 H"],[12,24,"Kelahiran Yesus Kristus"]],
+  },
+};
+// hari peringatan nasional (bukan libur), tanggalnya sama setiap tahun
+const PENTING = [[4,21,"Hari Kartini"],[5,2,"Hari Pendidikan Nasional"],[5,20,"Hari Kebangkitan Nasional"],[7,23,"Hari Anak Nasional"],
+  [10,1,"Hari Kesaktian Pancasila"],[10,2,"Hari Batik Nasional"],[10,28,"Hari Sumpah Pemuda"],[11,10,"Hari Pahlawan"],
+  [11,25,"Hari Guru Nasional"],[12,22,"Hari Ibu"]];
+const bln3 = m => bulan[m].slice(0, 3);
+// semua keterangan untuk satu tanggal: [{type: "libur"|"cuti"|"penting", name}]
+function dayInfo(y, m, d) {
+  const out = [], data = LIBUR[y];
+  if (data) for (const type of ["libur", "cuti"]) for (const [mm, dd, name] of data[type]) if (mm === m + 1 && dd === d) out.push({ type, name });
+  for (const [mm, dd, name] of PENTING) if (mm === m + 1 && dd === d) out.push({ type: "penting", name });
+  return out;
+}
+const TODAY_RING = `<svg viewBox="0 0 40 34"><path d="M30 5 C16 0 3 8 4 18 C5 28 18 32 28 29 C38 26 40 14 32 8 C28 5 22 4 17 6" fill="none" stroke="#d9627f" stroke-width="2" stroke-linecap="round"/></svg>`;
+// isi grid satu bulan (dipakai widget dan tampilan setahun)
+function monthCells(y, m, ring) {
+  const now = new Date(), first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate(), prev = new Date(y, m, 0).getDate();
+  let h = ["S","S","R","K","J","S","M"].map((x, i) => `<div class="dow${i === 6 ? " sun" : ""}">${x}</div>`).join("");
+  for (let i = first; i > 0; i--) h += `<div class="muted">${prev - i + 1}</div>`;
+  for (let d = 1; d <= days; d++) {
+    const info = dayInfo(y, m, d), cls = [];
+    if ((first + d - 1) % 7 === 6) cls.push("sun");
+    if (info.some(i => i.type === "libur")) cls.push("hol");
+    else if (info.some(i => i.type === "cuti")) cls.push("cuti");
+    if (info.some(i => i.type === "penting")) cls.push("imp");
+    const isToday = y === now.getFullYear() && m === now.getMonth() && d === now.getDate();
+    if (isToday) cls.push("today");
+    const title = info.map(i => i.name + (i.type === "cuti" ? " (cuti bersama)" : "")).join(" · ");
+    h += `<div class="${cls.join(" ")}"${title ? ` title="${title}"` : ""}>${d}${isToday && ring ? TODAY_RING : ""}</div>`;
+  }
+  return h;
+}
+let calY = new Date().getFullYear(), calM = new Date().getMonth();
+function renderCal() {
+  $("calTitle").textContent = `${bulan[calM]} ${calY}`;
+  $("calgrid").innerHTML = monthCells(calY, calM, true);
+  // tanggal berurutan dengan hari raya yang sama digabung: "20–24 Idulfitri"
+  const items = [], days = new Date(calY, calM + 1, 0).getDate(), base = n => n.replace(/\s*\(.*\)$/, "");
+  for (let d = 1; d <= days; d++) for (const i of dayInfo(calY, calM, d)) {
+    const last = items[items.length - 1];
+    if (last && last.end === d - 1 && base(last.name) === base(i.name)) { last.end = d; last.types.add(i.type); }
+    else items.push({ start: d, end: d, name: base(i.name), types: new Set([i.type]) });
+  }
+  const label = t => t.has("libur") && t.has("cuti") ? "libur & cuti bersama" : t.has("libur") ? "libur nasional" : t.has("cuti") ? "cuti bersama" : "";
+  const kind = t => t.has("libur") ? "libur" : t.has("cuti") ? "cuti" : "penting";
+  let h = `<div class="notes-h">Hari penting bulan ini</div>`;
+  if (!LIBUR[calY]) h += `<div class="notes-empty">Data tanggal merah ${calY} belum tersedia.</div>`;
+  h += items.length
+    ? `<ul>${items.map(i => `<li class="${kind(i.types)}"><b>${i.start === i.end ? i.start : `${i.start}–${i.end}`}</b><span>${i.name}${label(i.types) ? `<em>${label(i.types)}</em>` : ""}</span></li>`).join("")}</ul>`
+    : `<div class="notes-empty">Tidak ada tanggal merah. Waktunya fokus.</div>`;
+  const now = new Date();
+  if (calY !== now.getFullYear() || calM !== now.getMonth()) h += `<button class="cal-back" id="calBack">kembali ke bulan ini</button>`;
+  $("calNotes").innerHTML = h;
+  const back = $("calBack");
+  if (back) back.onclick = () => { calY = now.getFullYear(); calM = now.getMonth(); renderCal(); };
+}
+renderCal();
+
+let yearY = calY;
+function renderYear() {
+  $("yearTitle").textContent = yearY;
+  $("yearMonths").innerHTML = bulan.map((name, m) =>
+    `<button class="ym${yearY === new Date().getFullYear() && m === new Date().getMonth() ? " now" : ""}" data-m="${m}"><span class="ym-name">${name}</span><div class="cal-grid mini">${monthCells(yearY, m, false)}</div></button>`).join("");
+  const data = LIBUR[yearY];
+  let list = "";
+  if (data) {
+    const all = [...data.libur.map(x => [...x, "libur"]), ...data.cuti.map(x => [...x, "cuti"])].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    list = `<ul>${all.map(([m, d, name, type]) => `<li class="${type}"><b>${d} ${bln3(m - 1)}</b><span>${name}${type === "cuti" ? "<em>cuti bersama</em>" : ""}</span></li>`).join("")}</ul>`;
+    $("yearCount").textContent = `${data.libur.length} libur nasional · ${data.cuti.length} cuti bersama`;
+  } else {
+    list = `<div class="notes-empty">Data tanggal merah ${yearY} belum tersedia. Hari Minggu dan hari peringatan tetap ditandai.</div>`;
+    $("yearCount").textContent = "";
+  }
+  $("yearList").innerHTML = list;
+  document.querySelectorAll("#yearMonths .ym").forEach(b => b.onclick = () => { calY = yearY; calM = +b.dataset.m; renderCal(); closeYear(); });
+}
+function openYear() { yearY = calY; renderYear(); $("yearview").hidden = false; $("yearClose").focus(); }
+function closeYear() { $("yearview").hidden = true; }
+$("openYear").onclick = openYear;
+$("yearClose").onclick = closeYear;
+$("yearPrev").onclick = () => { yearY--; renderYear(); };
+$("yearNext").onclick = () => { yearY++; renderYear(); };
+$("yearview").addEventListener("click", e => { if (e.target.id === "yearview") closeYear(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("yearview").hidden) closeYear(); });
+document.querySelectorAll("#todo li").forEach(li => li.onclick = () => li.classList.toggle("done"));
+
+/* ---------- pomodoro & musik (demo) ---------- */
+(function () {
+  const arc = $("arc"), out = $("pomoTime"), btn = $("pomoBtn"), C = 703.7, total = 1500; let left = total, timer = null;
+  const play = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', pause = '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
+  const draw = () => { out.textContent = `${pad(Math.floor(left / 60))}:${pad(left % 60)}`; arc.style.strokeDashoffset = C * (1 - left / total); };
+  btn.onclick = () => {
+    if (timer) { clearInterval(timer); timer = null; btn.innerHTML = play; pomoRunning = false; syncSleepy(); return; }
+    timer = setInterval(() => { left = Math.max(0, left - 1); draw(); }, 1000); btn.innerHTML = pause; pomoRunning = true; syncSleepy();
+  };
+  draw();
+  const music = $("music"), pb = $("playBtn");
+  pb.onclick = () => { const on = music.classList.toggle("playing"); pb.innerHTML = on ? pause : play; pb.setAttribute("aria-label", on ? "Jeda" : "Putar"); };
+})();
+
+/* ---------- sampul album (contoh; di aplikasi asli diambil dari Spotify/YouTube Music lewat Windows) ---------- */
+(function () {
+  const cover = "data:image/svg+xml," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b3c6"/><stop offset="1" stop-color="#fbdcc6"/></linearGradient></defs>` +
+    `<rect width="100" height="100" fill="url(#g)"/><circle cx="66" cy="38" r="15" fill="#fff3df"/>` +
+    `<path d="M0 68 Q25 56 50 68 T100 68 V100 H0Z" fill="#e98aa6"/><path d="M0 80 Q25 70 50 80 T100 80 V100 H0Z" fill="#c76a8d"/></svg>`);
+  $("vinylLabel").style.backgroundImage = `url("${cover}")`;
+  // tint kaca mengikuti warna rata-rata sampul, seperti Now Playing di Apple
+  const img = new Image();
+  img.onload = () => {
+    try {
+      const c = document.createElement("canvas"); c.width = c.height = 16;
+      const x = c.getContext("2d"); x.drawImage(img, 0, 0, 16, 16);
+      const d = x.getImageData(0, 0, 16, 16).data; let r = 0, g = 0, b = 0;
+      for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+      const n = d.length / 4;
+      $("music").style.setProperty("--tint", `rgba(${r / n | 0},${g / n | 0},${b / n | 0},.16)`);
+    } catch (e) { /* gambar lintas origin: biarkan tanpa tint */ }
+  };
+  img.src = cover;
+})();
+
+/* ---------- lensa kaca: displacement map sesuai bentuk tiap panel kaca ---------- */
+(function () {
+  const defs = document.createElementNS(NS, "svg");
+  defs.setAttribute("width", "0"); defs.setAttribute("height", "0"); defs.style.position = "absolute";
+  document.body.appendChild(defs);
+  // peta: tepi (selebar `bezel`) menggeser sampel ke arah dalam, tengah tetap jernih
+  function lensMap(w, h, r, bezel) {
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const ctx = c.getContext("2d"), im = ctx.createImageData(w, h), px = im.data;
+    const bx = w / 2 - r, by = h / 2 - r;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const dx = x + .5 - w / 2, dy = y + .5 - h / 2, qx = Math.abs(dx) - bx, qy = Math.abs(dy) - by;
+      let nx, ny, sd;
+      if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy); nx = qx / l * Math.sign(dx); ny = qy / l * Math.sign(dy); sd = l - r; }
+      else if (qx > qy) { nx = Math.sign(dx); ny = 0; sd = qx - r; }
+      else { nx = 0; ny = Math.sign(dy); sd = qy - r; }
+      const t = Math.min(1, Math.max(0, 1 + sd / bezel)), m = t * t * t, i = (y * w + x) * 4;
+      px[i] = 128 - nx * m * 127; px[i + 1] = 128 - ny * m * 127; px[i + 2] = 128; px[i + 3] = 255;
+    }
+    ctx.putImageData(im, 0, 0);
+    return c.toDataURL();
+  }
+  function lens(node, id, r) {
+    const w = node.offsetWidth, h = node.offsetHeight;
+    const f = el("filter", { id, x: 0, y: 0, width: w, height: h, filterUnits: "userSpaceOnUse", primitiveUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" }, defs);
+    el("feImage", { href: lensMap(w, h, r, 26), x: 0, y: 0, width: w, height: h, preserveAspectRatio: "none", result: "map" }, f);
+    el("feGaussianBlur", { in: "SourceGraphic", stdDeviation: 2, result: "soft" }, f);
+    el("feDisplacementMap", { in: "soft", in2: "map", scale: 44, xChannelSelector: "R", yChannelSelector: "G" }, f);
+    const v = `url(#${id}) saturate(var(--glass-sat)) brightness(var(--glass-bri))`;
+    node.style.backdropFilter = v; node.style.webkitBackdropFilter = v;
+  }
+  lens($("music"), "lens-music", 68);
+  lens(document.querySelector(".pomo"), "lens-pomo", 150);
+})();
+
+/* ---------- langit malam: bima sakti, bintang padat, rasi tipis ---------- */
+// jalur bima sakti diagonal dari kiri atas ke kanan tengah
+const mwAngle = -.32, mwCx = 980, mwCy = 250;
+const onBand = t => [mwCx + Math.cos(mwAngle) * t, mwCy + Math.sin(mwAngle) * t];
+[["#b8a6e6", 1000, 120, .55], ["#f3c6e0", 760, 70, .5], ["#fff1f6", 520, 34, .55]].forEach(([c, rx, ry, o]) =>
+  el("ellipse", { cx: mwCx, cy: mwCy, rx, ry, fill: c, opacity: o, transform: `rotate(${mwAngle * 57.3} ${mwCx} ${mwCy})` }, $("milkyway")));
+for (let i = 0; i < 650; i++) { // bintang umum: kebanyakan sangat kecil
+  const big = rnd() < .06, r = big ? 1.1 + rnd() * .9 : .3 + rnd() * .7;
+  el("circle", { cx: (rnd() * 1920).toFixed(1), cy: (rnd() * 600).toFixed(1), r: r.toFixed(2), fill: rnd() < .15 ? "#ffe9f2" : "#ffffff", opacity: (.35 + rnd() * .65).toFixed(2) }, $("stars"));
+}
+for (let i = 0; i < 420; i++) { // bintang rapat di sepanjang bima sakti
+  const [x, y] = onBand((rnd() - .5) * 2000), off = (rnd() + rnd() - 1) * 90;
+  el("circle", { cx: (x - Math.sin(mwAngle) * off).toFixed(1), cy: (y + Math.cos(mwAngle) * off).toFixed(1), r: (.25 + rnd() * .55).toFixed(2), fill: "#fff", opacity: (.3 + rnd() * .6).toFixed(2) }, $("stars"));
+}
+[[[1430, 70], [1490, 96], [1555, 88], [1600, 128], [1660, 118]], [[260, 300], [318, 270], [372, 292], [430, 262]], [[700, 90], [745, 60], [800, 75]]]
+  .forEach(pts => {
+    el("polyline", { points: pts.map(p => p.join(",")).join(" "), fill: "none", stroke: "#fff", "stroke-width": .8, "stroke-dasharray": "2 4" }, $("constellations"));
+    pts.forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 1.8, fill: "#fff" }, $("constellations")));
+  });
+
+// bintang berkelip: tiga lapisan kecil dengan fase berbeda, opasitasnya dianimasikan GPU
+for (let k = 0; k < 3; k++) {
+  const t = document.createElementNS(NS, "svg");
+  t.setAttribute("viewBox", "0 0 1920 1200"); t.setAttribute("preserveAspectRatio", "xMidYMid slice"); t.setAttribute("class", "twinkle");
+  t.style.setProperty("--d", `${2.2 + k * .9}s`); t.style.setProperty("--dl", `${-k * 1.1}s`);
+  for (let i = 0; i < 22; i++) {
+    const x = rnd() * 1920, y = rnd() * 560, r = 1.2 + rnd() * 1.1;
+    const g = el("g", { transform: `translate(${x.toFixed(0)} ${y.toFixed(0)})` }, t);
+    el("circle", { r: (r * 2.6).toFixed(1), fill: "#fff", opacity: .12 }, g);
+    el("path", { d: `M0 ${-r * 3} L${r * .35} 0 L0 ${r * 3} L${-r * .35} 0Z M${-r * 3} 0 L0 ${r * .35} L${r * 3} 0 L0 ${-r * .35}Z`, fill: "#fff", opacity: .7 }, g);
+    el("circle", { r: r.toFixed(1), fill: "#fff" }, g);
+  }
+  $("nightSky").appendChild(t);
+}
+
+// meteor sesekali, hanya saat malam
+function meteor() {
+  if (stage.dataset.time === "malam" && !document.hidden) {
+    const m = document.createElement("div"), toRight = rnd() < .5;
+    m.className = "meteor";
+    m.style.left = `${(toRight ? 150 : 700) + Math.random() * 900}px`;
+    m.style.top = `${30 + Math.random() * 260}px`;
+    m.style.setProperty("--a", `${toRight ? 18 + Math.random() * 18 : 144 + Math.random() * 18}deg`);
+    m.style.setProperty("--len", `${380 + Math.random() * 320}px`);
+    m.style.setProperty("--t", `${1 + Math.random() * .7}s`);
+    $("nightSky").appendChild(m);
+    m.addEventListener("animationend", () => m.remove());
+  }
+  setTimeout(meteor, 3500 + Math.random() * 7000);
+}
+setTimeout(meteor, 1500);
+
+/* ---------- awan sapuan kuas, seperti referensi ----------
+   Tiap awan mengikuti satu "tulang" lengkung (kurva kuadratik). Di sepanjangnya ditumpuk puluhan
+   goresan kuas meruncing: bayangan lavender di bawah, badan pink di tengah, sorotan krem di tepi atas.
+   Filter #brush memberi tepi bergerigi dan garis bulu kuas. */
+const brushStroke = (len, wid) => `M${(-len / 2).toFixed(1)} 0 Q0 ${(-wid).toFixed(1)} ${(len / 2).toFixed(1)} 0 Q0 ${(wid * .45).toFixed(1)} ${(-len / 2).toFixed(1)} 0Z`;
+function brushCloud(p0, pc, p1, thick, n, into = "clouds") {
+  const at = t => [(1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * pc[0] + t * t * p1[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * pc[1] + t * t * p1[1]];
+  const tan = t => [2 * (1 - t) * (pc[0] - p0[0]) + 2 * t * (p1[0] - pc[0]), 2 * (1 - t) * (pc[1] - p0[1]) + 2 * t * (p1[1] - pc[1])];
+  const layers = { lo: [], mid: [], hi: [] };
+  for (let i = 0; i < n; i++) {
+    const t = rnd(), env = Math.pow(Math.sin(Math.PI * t), .7), [x, y] = at(t), [tx, ty] = tan(t), tl = Math.hypot(tx, ty) || 1;
+    const nx = -ty / tl, ny = tx / tl, r = rnd();
+    const kind = r < .22 ? "lo" : r < .78 ? "mid" : "hi";
+    const off = thick * env * (kind === "lo" ? .25 + rnd() * .3 : kind === "mid" ? (rnd() - .5) * .9 : -(.25 + rnd() * .3));
+    const len = thick * (1.6 + rnd() * 2.6) * (.55 + env * .6), wid = Math.max(3, thick * (.2 + rnd() * .26) * (.5 + env));
+    const ang = Math.atan2(ty, tx) * 57.3 + (rnd() - .5) * 9;
+    layers[kind].push([x + nx * off, y + ny * off, ang, len, wid]);
+  }
+  if (into === "clouds") for (let i = 0; i < 6; i++) { // volume lembut di bawah goresan
+    const t = .1 + i * .16, [x, y] = at(t), [tx, ty] = tan(t), env = Math.pow(Math.sin(Math.PI * t), .7);
+    el("ellipse", { cx: x.toFixed(0), cy: y.toFixed(0), rx: (thick * 2.2 * (.5 + env)).toFixed(0), ry: (thick * .55 * (.4 + env)).toFixed(0),
+      transform: `rotate(${(Math.atan2(ty, tx) * 57.3).toFixed(1)} ${x.toFixed(0)} ${y.toFixed(0)})`, style: "fill:var(--cloud)", opacity: .32 }, $("cloudBody"));
+  }
+  const style = { lo: "fill:var(--cloud-lo)", mid: "fill:var(--cloud)", hi: "fill:var(--cloud-hi)" };
+  const alpha = { lo: [.22, .18], mid: [.32, .3], hi: [.3, .3] };
+  for (const kind of ["lo", "mid", "hi"]) for (const [x, y, ang, len, wid] of layers[kind])
+    el("path", { d: brushStroke(len, wid), transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})`,
+      style: style[kind], opacity: (alpha[kind][0] + rnd() * alpha[kind][1]).toFixed(2) }, $(kind === "hi" ? "cloudHi" : into));
+}
+// sapuan besar dari kiri atas dan kanan atas yang melengkung ke tengah; langit tengah tetap terbuka
+brushCloud([-80, 340], [200, 70], [660, 150], 92, 190);
+brushCloud([-60, 450], [280, 330], [640, 330], 52, 100);
+brushCloud([2000, 320], [1720, 70], [1250, 140], 92, 190);
+brushCloud([1980, 440], [1640, 330], [1290, 330], 52, 100);
+brushCloud([680, 80], [920, 30], [1180, 85], 30, 60);
+brushCloud([500, 236], [650, 200], [800, 236], 24, 36);
+brushCloud([1130, 236], [1280, 200], [1430, 238], 24, 36);
+// pita awan tipis di dekat horizon
+brushCloud([40, 505], [420, 470], [860, 508], 22, 46, "streaks");
+brushCloud([1060, 508], [1500, 470], [1900, 502], 22, 46, "streaks");
+brushCloud([300, 540], [700, 528], [1100, 548], 12, 26, "streaks");
+brushCloud([900, 552], [1300, 530], [1700, 546], 12, 26, "streaks");
+
+// kabut lembah di antara gunung dan bukit
+for (let i = 0; i < 14; i++)
+  el("ellipse", { cx: (rnd() * 1920).toFixed(0), cy: (628 + rnd() * 40).toFixed(0), rx: (140 + rnd() * 220).toFixed(0), ry: (14 + rnd() * 16).toFixed(0), style: "fill:var(--mist)", opacity: (.5 + rnd() * .4).toFixed(2) }, $("mist"));
+
+// berkas cahaya lembut dari kiri atas (siang & sunrise)
+[[-40, 120], [140, 120], [330, 160], [560, 140], [790, 120]].forEach(([dx, wd]) =>
+  el("polygon", { points: `300,-80 ${300 + dx},-80 ${700 + dx * 2.2},1100 ${700 + dx * 2.2 + wd * 2},1100`, fill: "url(#ray)", filter: "url(#raysoft)", opacity: .45 }, $("rays")));
+
+/* ---------- gunung berlapis: puncak lembut, makin jauh makin pucat ---------- */
+// lereng cekung yang makin curam ke puncak, puncaknya membulat sedikit
+function ridge(base, amp, step, style, opacity) {
+  let x = -40, y = base - amp * .2 * rnd(), d = `M${x} ${y.toFixed(0)}`, up = true;
+  while (x < 1960) {
+    const nx = x + step * (.55 + rnd() * .9);
+    const ny = up ? base - amp * (.5 + rnd() * .5) : base - amp * rnd() * .2;
+    const c1 = up ? [x + (nx - x) * .55, y] : [x + (nx - x) * .12, y];
+    const c2 = up ? [nx - (nx - x) * .12, ny] : [nx - (nx - x) * .55, ny];
+    d += ` C${c1[0].toFixed(0)} ${c1[1].toFixed(0)} ${c2[0].toFixed(0)} ${c2[1].toFixed(0)} ${nx.toFixed(0)} ${ny.toFixed(0)}`;
+    x = nx; y = ny; up = !up;
+  }
+  el("path", { d: d + ` L1960 760 L-40 760Z`, style, opacity }, $("mountains"));
+}
+ridge(600, 118, 170, "fill:url(#mountFar)", .75);
+ridge(616, 82, 130, "fill:url(#mountFar)", 1);
+ridge(636, 52, 100, "fill:url(#mountNear)", 1);
+
+/* ---------- bukit: barisan pohon jauh, garis lipatan bukit, sapuan kuas ---------- */
+for (let x = 0; x < 1920; x += 10 + rnd() * 18) {
+  const y = 652 - 12 * Math.sin(x / 1920 * Math.PI * 2.1) + (rnd() - .5) * 6;
+  if (rnd() < .55) {
+    const rx = 7 + rnd() * 12, ry = 5 + rnd() * 7;
+    el("ellipse", { cx: x, cy: y - 4, rx, ry, style: "fill:var(--hill-dark)", opacity: .45 }, $("farTrees"));
+    el("ellipse", { cx: x - rx * .25, cy: y - 4 - ry * .35, rx: rx * .55, ry: ry * .5, style: "fill:var(--tree-hi)", opacity: .35 }, $("farTrees"));
+  }
+}
+// lipatan bukit (garis gelap tipis) dan pagar pohon di sepanjang punggung bukit
+const ridgeLines = [["M0 706 C220 664 500 702 760 772 C930 818 1060 872 1150 962", [.12, .3, .52]],
+                    ["M1920 684 C1700 692 1440 732 1200 802 C1000 862 860 952 780 1200", [.08, .22, .36]]];
+for (const [d, spots] of ridgeLines) {
+  const line = el("path", { d, fill: "none", style: "stroke:var(--hill-dark)", "stroke-width": 3, opacity: .22, "stroke-linecap": "round" }, $("ridges"));
+  const L = line.getTotalLength();
+  for (const s of spots) for (let k = 0, n = 5 + rnd() * 4; k < n; k++) {
+    const pt = line.getPointAtLength(L * (s + k * .012)), rr = 6 + rnd() * 8;
+    el("circle", { cx: pt.x.toFixed(1), cy: (pt.y - rr * .6).toFixed(1), r: rr.toFixed(1), style: "fill:var(--tree)", opacity: .9 }, $("ridges"));
+    el("circle", { cx: (pt.x - rr * .3).toFixed(1), cy: (pt.y - rr).toFixed(1), r: (rr * .5).toFixed(1), style: "fill:var(--tree-hi)", opacity: .8 }, $("ridges"));
+  }
+}
+
+// taburan kelopak pink di lereng, makin dekat makin besar
+const speckCols = ["#f6b5c6", "#f9cad5", "#f3a9be", "#fde6df", "#ffffff"];
+for (let i = 0; i < 900; i++) {
+  const t = Math.pow(rnd(), .8), y = 690 + t * 420, x = rnd() * 1920;
+  if (x > 720 && x < 1220 && y > 900 && rnd() < .7) continue;
+  const r = .8 + t * 2.4;
+  el("ellipse", { cx: x.toFixed(1), cy: y.toFixed(1), rx: (r * 1.3).toFixed(2), ry: r.toFixed(2), fill: speckCols[Math.floor(rnd() * speckCols.length)], opacity: .85 }, $("speckles"));
+}
+for (let i = 0; i < 190; i++) {
+  const x = rnd() * 1920, y = 680 + rnd() * 470, len = 40 + rnd() * 120, tilt = (x < 960 ? 1 : -1) * (y < 900 ? .18 : .05);
+  const light = rnd() < .55;
+  el("path", { d: `M${x.toFixed(1)} ${y.toFixed(1)} q${(len / 2).toFixed(1)} ${(-6 - rnd() * 6 + tilt * len).toFixed(1)} ${len.toFixed(1)} ${(tilt * len).toFixed(1)}`, fill: "none",
+    "stroke-width": (2 + rnd() * 5).toFixed(1), "stroke-linecap": "round", opacity: light ? .16 : .12,
+    style: light ? "stroke:var(--stroke-hi)" : "stroke:var(--hill-dark)" }, $("strokes"));
+}
+// pohon rimbun: batang bercabang, tajuk dari banyak gumpalan dengan tiga nada (bayangan, dasar, highlight)
+function tree(x, y, s) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, $("trees"));
+  el("ellipse", { cx: 4, cy: 20, rx: 36, ry: 6, fill: "#1d3a22", opacity: .16 }, g);
+  el("path", { d: "M-4 21 C-3 6 -5 -6 -1 -20 L1 -20 C3 -8 3 4 5 21Z M0 -4 C6 -10 10 -14 14 -22 L15 -21 C12 -13 8 -7 2 -1Z M-1 -10 C-6 -15 -10 -19 -13 -26 L-12 -27 C-8 -21 -5 -17 0 -13Z", fill: "#6f523f" }, g);
+  const blobs = [];
+  for (let i = 0; i < 11; i++) { const a = rnd() * Math.PI * 2, d = rnd(); blobs.push([Math.cos(a) * 30 * d, -42 + Math.sin(a) * 22 * d, 13 + rnd() * 12]); }
+  blobs.forEach(([bx, by, r]) => el("circle", { cx: (bx + 3).toFixed(1), cy: (by + 5).toFixed(1), r: r.toFixed(1), style: "fill:var(--hill-dark)", opacity: .7 }, g));
+  blobs.forEach(([bx, by, r]) => el("circle", { cx: bx.toFixed(1), cy: by.toFixed(1), r: r.toFixed(1), style: "fill:var(--tree)" }, g));
+  blobs.filter(([bx, by]) => bx < 6 && by < -38).forEach(([bx, by, r]) =>
+    el("circle", { cx: (bx - r * .25).toFixed(1), cy: (by - r * .3).toFixed(1), r: (r * .55).toFixed(1), style: "fill:var(--tree-hi)", opacity: .85 }, g));
+  el("ellipse", { cx: 0, cy: -40, rx: 42, ry: 34, fill: "url(#treeShade)" }, g);
+}
+// rumpun besar di tepi kiri (seperti referensi), pohon bulat di kanan, beberapa kecil di kejauhan
+tree(-10, 700, 2.1); tree(95, 688, 1.5); tree(190, 674, 1.05); tree(36, 716, 1.2);
+tree(1575, 722, 1.35); tree(1665, 712, .9);
+tree(700, 654, .45); tree(1190, 644, .4); tree(1320, 650, .32); tree(560, 660, .3);
+
+/* ---------- padang bunga, bergoyang pelan oleh angin ---------- */
+const petalCols = [["#f6b5c6","#fbd5df"],["#f9cad5","#fde6ec"],["#fde6df","#fff6f2"],["#f7c6a6","#fde2cf"],["#ffffff","#fff"],["#f3a9be","#f9cbd7"]];
+function flower(parent, x, y, s) {
+  const inner = el("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})` }, parent);
+  const [c1, c2] = petalCols[Math.floor(rnd() * petalCols.length)];
+  el("path", { d: "M0 0 Q1 8 0 15", stroke: "#6c9f57", "stroke-width": 1.5, fill: "none" }, inner);
+  if (rnd() < .4) el("path", { d: "M0 10 q5 -4 8 -2 q-4 4 -8 2", fill: "#79ad62" }, inner);
+  // bunga gaya cosmos: 6–8 kelopak memanjang, tengah oranye-kuning
+  const n = s > 1.5 ? 8 : 6, step = 360 / n, rot = rnd() * step;
+  for (let k = 0; k < n; k++) { const a = (rot + k * step).toFixed(1);
+    el("ellipse", { cx: 0, cy: -5.6, rx: 2.9, ry: 5.8, fill: c1, transform: `rotate(${a})` }, inner);
+    el("ellipse", { cx: 0, cy: -3.8, rx: 1.4, ry: 2.8, fill: c2, opacity: .75, transform: `rotate(${a})` }, inner); }
+  el("circle", { cx: 0, cy: 0, r: 2.5, fill: "#f2b54e" }, inner);
+  el("circle", { cx: .4, cy: .4, r: 1.1, fill: "#e08a3a", opacity: .8 }, inner);
+}
+function tuft(parent, x, y, s) {
+  el("path", { d: `M${x.toFixed(1)} ${y.toFixed(1)} q-2 -${(10 * s).toFixed(1)} -6 -${(16 * s).toFixed(1)} M${x.toFixed(1)} ${y.toFixed(1)} q0 -${(12 * s).toFixed(1)} 2 -${(20 * s).toFixed(1)} M${x.toFixed(1)} ${y.toFixed(1)} q3 -${(9 * s).toFixed(1)} 8 -${(14 * s).toFixed(1)}`,
+    style: "stroke:var(--hill-dark)", "stroke-width": (1.4 * s).toFixed(2), fill: "none", opacity: .35, "stroke-linecap": "round" }, parent);
+}
+const back = [], front = [];
+for (let i = 0; i < 260; i++) { const x = rnd() * 1920, y = 700 + rnd() * 190; back.push([x, y, .35 + (y - 700) / 190 * .45]); }
+// area kucing (Boy x 700–905, Pio x 905–1220, kaki di y ±1100): bunga depan tidak boleh tumbuh di depan badan mereka
+const CAT_X0 = 690, CAT_X1 = 1235, CAT_FEET = 1122;
+const inFrontOfCats = (x, y, reach) => x + reach > CAT_X0 && x - reach < CAT_X1 && y - reach < CAT_FEET;
+for (let i = 0; i < 500; i++) {
+  const t = Math.pow(rnd(), .7), y = 880 + t * 300 + (rnd() - .5) * 30, x = rnd() * 1920, s = .8 + t * 1.6;
+  if (y < 1000) { if (x > 700 && x < 1230 && y > 880 && rnd() < .8) continue; back.push([x, y, s]); continue; } // di belakang kucing
+  if (inFrontOfCats(x, y, 0)) continue; // di depan kucing: hanya boleh di bawah kakinya
+  front.push([x, y, s]);
+}
+// Bunga dibagi ke beberapa pita horizontal. Tiap pita adalah <svg> sendiri yang dimiringkan utuh oleh GPU,
+// dengan fase berbeda, sehingga terlihat seperti gelombang angin tanpa menggambar ulang ratusan bunga.
+const catLayer = $("catLayer");
+// tiap pita hanya setinggi isinya (plus ruang untuk kelopak di atas dan batang di bawah),
+// supaya lapisan GPU-nya kecil, bukan selebar satu layar penuh
+function strip(top, bottom, i, beforeNode) {
+  const s = document.createElementNS(NS, "svg"), y0 = top - 80, h = Math.min(1200, bottom + 60) - y0;
+  s.setAttribute("viewBox", `0 ${y0} 1920 ${h}`); s.setAttribute("aria-hidden", "true");
+  s.setAttribute("class", "strip flora");
+  Object.assign(s.style, { position: "absolute", left: "0", top: `${y0}px`, width: "1920px", height: `${h}px`, overflow: "visible" });
+  s.style.setProperty("--oy", `${bottom - y0}px`); s.style.setProperty("--dur", `${5 + i * .7}s`); s.style.setProperty("--delay", `${-i * 1.3}s`);
+  stage.insertBefore(s, beforeNode);
+  return { top, bottom, node: s };
+}
+const frontAnchor = $("grainLayer"); // pita bunga depan disisipkan sebelum lapisan grain
+const strips = [[700, 800], [800, 900], [900, 1000]].map(([t, b], i) => strip(t, b, i, catLayer))
+  .concat([[1000, 1080], [1080, 1160], [1160, 1300]].map(([t, b], i) => strip(t, b, i + 3, frontAnchor)));
+const stripFor = y => strips.find(s => y < s.bottom) || strips[strips.length - 1];
+back.sort((a, b) => a[1] - b[1]).forEach(([x, y, s]) => { const st = stripFor(y).node; flower(st, x, y, s); if (rnd() < .3) tuft(st, x + 8, y + 10, s * .8); });
+front.sort((a, b) => a[1] - b[1]).forEach(([x, y, s]) => { const st = stripFor(y).node; flower(st, x, y, s); if (rnd() < .35) tuft(st, x + 9, y + 14, s); });
+const blur = el("g", { filter: "url(#dof)" }, strips[strips.length - 1].node);
+for (let i = 0, made = 0; made < 16 && i < 200; i++) { // bunga sangat dekat, buram; jangan menutupi kucing
+  const x = rnd() * 1920, y = 1150 + rnd() * 60, s = 4 + rnd() * 2.5;
+  if (inFrontOfCats(x, y, s * 9)) continue;
+  flower(blur, x, y, s); made++;
+}
+
+/* ---------- pita bunga jadi gambar ----------
+   SVG berisi ribuan bunga mahal kalau ikut digambar ulang setiap frame. Jadi tiap pita diubah sekali
+   menjadi <img>, dan hanya gambar itu yang dimiringkan GPU. Dibuat ulang saat waktu berganti (warna rumput). */
+const stripImgs = strips.map(st => {
+  const img = document.createElement("img");
+  img.className = "strip flora"; img.alt = ""; img.decoding = "async";
+  for (const k of ["position", "left", "top", "width", "height"]) img.style[k] = st.node.style[k];
+  for (const v of ["--oy", "--dur", "--delay"]) img.style.setProperty(v, st.node.style.getPropertyValue(v));
+  st.node.replaceWith(img); // SVG aslinya disimpan di memori sebagai sumber
+  return img;
+});
+function rasterStrips() {
+  const dark = getComputedStyle(stage).getPropertyValue("--hill-dark").trim(), dof = $("dof").outerHTML;
+  strips.forEach((st, i) => {
+    const src = st.node.cloneNode(true);
+    src.setAttribute("xmlns", NS); src.setAttribute("width", "1920"); src.setAttribute("height", parseFloat(st.node.style.height));
+    src.removeAttribute("style"); src.removeAttribute("class");
+    src.insertAdjacentHTML("afterbegin", `<defs>${dof}</defs>`);
+    const svgText = new XMLSerializer().serializeToString(src).replace(/var\(--hill-dark\)/g, dark);
+    const img = stripImgs[i], old = img.src;
+    img.onload = () => { if (old) URL.revokeObjectURL(old); };
+    img.src = URL.createObjectURL(new Blob([svgText], { type: "image/svg+xml" }));
+  });
+}
+rasterStrips();
+window.onTimeChange = rasterStrips;
+
+/* ---------- kelopak mengikuti kursor ---------- */
+const cv = $("petals"), ctx = cv.getContext("2d"); cv.width = 1920; cv.height = 1200;
+const parts = []; let last = 0, mouse = [960, 600];
+const toStage = e => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1920, (e.clientY - r.top) / r.height * 1200]; };
+stage.addEventListener("pointermove", e => {
+  mouse = toStage(e); const now = performance.now();
+  if (now - last > 34 && parts.length < 36) { last = now;
+    parts.push({ x: mouse[0], y: mouse[1], vx: (Math.random() - .5) * .5, vy: .35 + Math.random() * .45, rot: Math.random() * 6, vr: (Math.random() - .5) * .07, life: 0, col: petalCols[Math.floor(Math.random() * 4)][0] }); }
+});
+let drewLast = false;
+(function loop() {
+  requestAnimationFrame(loop);
+  if (!parts.length) { if (drewLast) { ctx.clearRect(0, 0, 1920, 1200); drewLast = false; } return; } // diam: tidak menggambar apa pun
+  drewLast = true;
+  ctx.clearRect(0, 0, 1920, 1200);
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i]; p.life += 1 / 80; p.x += p.vx + Math.sin(p.life * 6) * .35; p.y += p.vy; p.rot += p.vr;
+    if (p.life >= 1) { parts.splice(i, 1); continue; }
+    ctx.save(); ctx.globalAlpha = (1 - p.life) * .85; ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col;
+    ctx.beginPath(); ctx.moveTo(0, -6); ctx.quadraticCurveTo(5, 0, 0, 6); ctx.quadraticCurveTo(-5, 0, 0, -6); ctx.fill(); ctx.restore();
+  }
+})();
+
+/* ---------- kucing: mata mengikuti kursor, kuping berkedut, reaksi klik ---------- */
+const cats = { boy: { node: $("boy"), x: 700, y: 878, eye: [60, 50] }, pio: { node: $("pio"), x: 905, y: 928, eye: [65, 55] } };
+let lastMouse = "";
+(function follow() {
+  requestAnimationFrame(follow);
+  const key = mouse.join(",");
+  if (key === lastMouse) return; // kursor diam: tidak ada yang perlu diperbarui
+  lastMouse = key;
+  for (const c of Object.values(cats)) {
+    const ex = c.x + c.eye[0] * 1.45, ey = c.y + c.eye[1] * 1.45, dx = mouse[0] - ex, dy = mouse[1] - ey, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 300);
+    if (c.rive) {
+      c.rive.lookX.value = 50 + dx / d * k * 50; // view model Cat: 0-100, 50 = lurus ke depan
+      c.rive.lookY.value = 50 + dy / d * k * 50;
+    } else {
+      c.node.querySelectorAll(".pupil").forEach(p => p.setAttribute("transform", `translate(${(dx / d * k * 2.2).toFixed(2)} ${(dy / d * k * 1.54).toFixed(2)})`));
+    }
+  }
+})();
+window.catList = Object.values(cats);
+function idle() {
+  const c = Math.random() < .5 ? cats.boy : cats.pio;
+  c.node.classList.add("twitch"); setTimeout(() => c.node.classList.remove("twitch"), 700);
+  setTimeout(idle, 6000 + Math.random() * 8000);
+}
+setTimeout(idle, 3000);
+
+const bubble = $("bubble");
+cats.boy.onPet = () => {
+  const n = cats.boy.node; if (!cats.boy.rive) n.classList.add("tilt");
+  bubble.textContent = ["meow?", "mrrp!", "hm?"][Math.floor(Math.random() * 3)];
+  bubble.style.left = (cats.boy.x + 120) + "px"; bubble.style.top = (cats.boy.y - 30) + "px"; bubble.classList.add("on");
+  setTimeout(() => { n.classList.remove("tilt"); bubble.classList.remove("on"); }, 1400);
+};
+cats.pio.onPet = () => {
+  if (cats.pio.rive) return; // animasi sayang Pio diurus oleh Rive
+  const n = cats.pio.node; n.classList.add("slow"); setTimeout(() => n.classList.remove("slow"), 1600);
+  const h = $("hearts");
+  [[50, 0, 0], [78, -6, .25], [64, -14, .5]].forEach(([x, y, delay]) => {
+    const p = el("path", { d: `M${x} ${y} c-3 -4 -9 -2 -8 3 c1 4 8 8 8 8 s7 -4 8 -8 c1 -5 -5 -7 -8 -3z`, fill: "#f08aa4", class: "heart", style: `animation-delay:${delay}s;opacity:0` }, h);
+    setTimeout(() => p.remove(), 2400);
+  });
+};
+for (const c of Object.values(cats)) c.node.addEventListener("click", () => c.onPet());
+
+/* ---------- Rive: ganti kucing SVG dengan animasi .riv bila filenya ada ---------- */
+const RIVE_CATS = {
+  boy: { src: "../assets/cats/cats.riv", artboard: "Boy", sm: "Cat", w: 160, h: 180, ox: 20, oy: 25 },
+  pio: { src: "../assets/cats/cats.riv", artboard: "Pio", sm: "Cat", w: 250, h: 165, ox: 12, oy: 25 },
+};
+function mountRiveCat(key) {
+  const c = RIVE_CATS[key], cat = cats[key], S = 1.45;
+  const canvas = document.createElement("canvas");
+  canvas.className = "rive-cat";
+  Object.assign(canvas.style, { left: `${cat.x - c.ox * S}px`, top: `${cat.y - c.oy * S}px`, width: `${c.w * S}px`, height: `${c.h * S}px` });
+  canvas.width = Math.round(c.w * S * 2); canvas.height = Math.round(c.h * S * 2);
+  stage.insertBefore(canvas, $("catLayer").nextSibling); // di depan bunga belakang, di belakang bunga depan
+  const r = new rive.Rive({
+    src: c.src, canvas, artboard: c.artboard, stateMachine: c.sm, autoplay: true, autoBind: true,
+    layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
+    onLoad: () => {
+      const vm = r.viewModelInstance; // instance default view model "Cat" di file .riv
+      if (!vm) { canvas.remove(); console.warn(`Rive: ${c.artboard} tidak punya view model Cat, kucing SVG tetap dipakai.`); return; }
+      cat.rive = { lookX: vm.number("lookX"), lookY: vm.number("lookY"), sleepy: vm.boolean("sleepy"), pet: vm.trigger("pet") };
+      cat.node.style.display = "none";
+      canvas.addEventListener("click", () => { cat.rive.pet.trigger(); cat.onPet(); });
+      syncSleepy();
+    },
+    onLoadError: () => { canvas.remove(); console.warn(`Rive: ${c.src} gagal dimuat, kucing SVG tetap dipakai.`); },
+  });
+}
+(async function loadRiveCats() {
+  const found = [];
+  let ok = false;
+  try { ok = (await fetch(RIVE_CATS.boy.src, { method: "HEAD" })).ok; } catch (e) { /* file belum ada */ }
+  if (ok) found.push("boy", "pio");
+  if (!found.length) return; // belum ada .riv: pakai kucing SVG
+  await new Promise((ok, fail) => { const sc = document.createElement("script"); sc.src = "https://unpkg.com/@rive-app/canvas@2"; sc.onload = ok; sc.onerror = fail; document.head.appendChild(sc); });
+  found.forEach(mountRiveCat);
+})().catch(e => console.warn("Rive tidak bisa dimuat, kucing SVG tetap dipakai.", e));
+</script>
+</body>
+</html>

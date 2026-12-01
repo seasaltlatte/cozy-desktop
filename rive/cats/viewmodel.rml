@@ -1,0 +1,15 @@
+<Rive version="1" kind="fragment">
+    <!-- Data yang diisi aplikasi desktop. Dipakai bersama oleh artboard Boy dan Pio. -->
+    <ViewModel defaultInstanceId="0:305" name="Cat" id="0:300">
+        <ViewModelPropertyNumber name="lookX" id="0:301"/>
+        <ViewModelPropertyNumber name="lookY" id="0:302"/>
+        <ViewModelPropertyTrigger name="pet" id="0:303"/>
+        <ViewModelPropertyBoolean name="sleepy" id="0:304"/>
+        <ViewModelInstance exports="true" name="Default" id="0:305">
+            <ViewModelInstanceNumber propertyValue="50" viewModelPropertyId="0:301"/>
+            <ViewModelInstanceNumber propertyValue="50" viewModelPropertyId="0:302"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:303"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:304"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>

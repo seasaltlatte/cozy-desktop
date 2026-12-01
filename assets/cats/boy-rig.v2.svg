@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180" width="160" height="180">
+  <!-- Boy v2: kucing domestik putih krem, ramping, telinga besar ujung peach, mata biru.
+       Nama grup dan titik putar sama dengan v1 supaya animasi Rive tetap cocok. -->
+  <defs>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#ece0d1"/>
+    </linearGradient>
+    <radialGradient id="headGrad" cx="0.42" cy="0.38" r="0.72">
+      <stop offset="0" stop-color="#fffefb"/><stop offset="0.7" stop-color="#f8f1e7"/><stop offset="1" stop-color="#ebdfd0"/>
+    </radialGradient>
+    <linearGradient id="earInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3b6a5"/><stop offset="1" stop-color="#fbe2d7"/>
+    </linearGradient>
+    <radialGradient id="iris" cx="0.45" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#d4ecfa"/><stop offset="0.5" stop-color="#8cbfe4"/><stop offset="1" stop-color="#4e82b3"/>
+    </radialGradient>
+    <linearGradient id="nose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4b0b5"/><stop offset="1" stop-color="#df858e"/>
+    </linearGradient>
+    <linearGradient id="pawGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#f1e7da"/>
+    </linearGradient>
+  </defs>
+  <g id="Boy" transform="translate(20 25)">
+    <ellipse id="shadow" cx="60" cy="145" rx="58" ry="7" fill="#2d3b22" opacity=".16"/>
+
+    <g id="tail">
+      <path d="M86 140 C108 144 126 134 128 116 C129 106 123 98 116 97 C111 96.5 109 101 112.5 104 C118 108.5 119.5 117 116 124.5 C112 132.5 100 134 86 130Z" fill="url(#bodyGrad)" stroke="#d6c6b4" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M116 97 C111 96.5 109 101 112.5 104 C114 103 116 100.5 116 97Z" fill="#f2d3bf"/>
+      <path d="M104 132 C112 128 117 121 118 113" fill="none" stroke="#e8dccd" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <g id="body">
+      <ellipse cx="37" cy="129" rx="20" ry="15" fill="url(#bodyGrad)" stroke="#d6c6b4" stroke-width="1.3"/>
+      <ellipse cx="83" cy="129" rx="20" ry="15" fill="url(#bodyGrad)" stroke="#d6c6b4" stroke-width="1.3"/>
+      <ellipse cx="22" cy="140.5" rx="9" ry="4.5" fill="url(#pawGrad)" stroke="#d6c6b4" stroke-width="1.1"/>
+      <ellipse cx="98" cy="140.5" rx="9" ry="4.5" fill="url(#pawGrad)" stroke="#d6c6b4" stroke-width="1.1"/>
+      <path d="M60 71 C80 73 92 91 94 111 C95.5 125 92 137 86 142 L34 142 C28 137 24.5 125 26 111 C28 91 40 73 60 71Z" fill="url(#bodyGrad)" stroke="#d6c6b4" stroke-width="1.3"/>
+      <path d="M43 83 C48 78.5 72 78.5 77 83 L75 91 L71 88 L69 97 L65 91 L60 101 L55 91 L51 97 L49 88 L45 91Z" fill="#fffefc"/>
+      <path d="M50 89 L52 94 M60 88 L60 95 M70 89 L68 94" stroke="#efe4d6" stroke-width="1" stroke-linecap="round"/>
+      <path d="M33 104 C31 112 31 120 33 128 M87 104 C89 112 89 120 87 128" fill="none" stroke="#e6d9c9" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+
+    <g id="leg_left">
+      <path d="M45.5 104 C45.5 99 56.5 99 56.5 104 L57.5 135 C57.5 137 44.5 137 44.5 135Z" fill="url(#pawGrad)" stroke="#d6c6b4" stroke-width="1.3"/>
+      <ellipse cx="51" cy="138.5" rx="8" ry="4.8" fill="#fffefb" stroke="#d6c6b4" stroke-width="1.2"/>
+      <path d="M48.2 141 L48.2 138.2 M51 141.6 L51 138.4 M53.8 141 L53.8 138.2" stroke="#d6c6b4" stroke-width=".9" stroke-linecap="round"/>
+    </g>
+    <g id="leg_right">
+      <path d="M63.5 104 C63.5 99 74.5 99 74.5 104 L75.5 135 C75.5 137 62.5 137 62.5 135Z" fill="url(#pawGrad)" stroke="#d6c6b4" stroke-width="1.3"/>
+      <ellipse cx="69" cy="138.5" rx="8" ry="4.8" fill="#fffefb" stroke="#d6c6b4" stroke-width="1.2"/>
+      <path d="M66.2 141 L66.2 138.2 M69 141.6 L69 138.4 M71.8 141 L71.8 138.2" stroke="#d6c6b4" stroke-width=".9" stroke-linecap="round"/>
+    </g>
+
+    <g id="head">
+      <g id="ear_left">
+        <path d="M29 46 C25.5 32 26.5 15 32 3 C42 9 52 17.5 58 28Z" fill="#f8f1e7" stroke="#d6c6b4" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M34.5 38 C32.5 28.5 33.5 18.5 36 11 C43 15.5 49 21.5 53 29Z" fill="url(#earInner)"/>
+        <path d="M32 3 C34 7.5 36 10.5 38 12.5 C35.5 12.6 33.4 11.6 31.4 10.4Z" fill="#f0c4ab"/>
+        <path d="M38 31 C36.5 27 36.2 23 37 19 M42 30.5 C41.5 26.5 41.8 23 43 20" fill="none" stroke="#fffaf5" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+      <g id="ear_right">
+        <path d="M91 46 C94.5 32 93.5 15 88 3 C78 9 68 17.5 62 28Z" fill="#f8f1e7" stroke="#d6c6b4" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M85.5 38 C87.5 28.5 86.5 18.5 84 11 C77 15.5 71 21.5 67 29Z" fill="url(#earInner)"/>
+        <path d="M88 3 C86 7.5 84 10.5 82 12.5 C84.5 12.6 86.6 11.6 88.6 10.4Z" fill="#f0c4ab"/>
+        <path d="M82 31 C83.5 27 83.8 23 83 19 M78 30.5 C78.5 26.5 78.2 23 77 20" fill="none" stroke="#fffaf5" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+      <g id="face">
+        <path d="M28.5 57.5 C24 59.5 21.5 63 22.5 64.5 C24.5 64.6 26.5 63.6 27.8 62.6 C25 66 25 69.2 27 69.4 C29 69 31 67.5 32.5 66Z" fill="#fbf6ef" stroke="#d6c6b4" stroke-width="1.1" stroke-linejoin="round"/>
+        <path d="M91.5 57.5 C96 59.5 98.5 63 97.5 64.5 C95.5 64.6 93.5 63.6 92.2 62.6 C95 66 95 69.2 93 69.4 C91 69 89 67.5 87.5 66Z" fill="#fbf6ef" stroke="#d6c6b4" stroke-width="1.1" stroke-linejoin="round"/>
+        <path d="M60 22 C80 22 93 34 95 50 C96.5 61 91.5 70 82 75 C74.5 79 66.5 80 60 80 C53.5 80 45.5 79 38 75 C28.5 70 23.5 61 25 50 C27 34 40 22 60 22Z" fill="url(#headGrad)" stroke="#d6c6b4" stroke-width="1.3"/>
+        <path d="M54.5 27.5 C56 31 56.2 34.5 55.3 37.5 M60 26 L60 35.5 M65.5 27.5 C64 31 63.8 34.5 64.7 37.5" fill="none" stroke="#efe2d2" stroke-width="1.5" stroke-linecap="round"/>
+        <ellipse cx="60" cy="59" rx="16" ry="11" fill="#f3d4c2" opacity=".35"/>
+        <ellipse cx="54" cy="64.5" rx="7" ry="5.4" fill="#fffefc"/>
+        <ellipse cx="66" cy="64.5" rx="7" ry="5.4" fill="#fffefc"/>
+        <circle cx="51" cy="63.5" r=".6" fill="#d6bfb0"/><circle cx="53.6" cy="66" r=".6" fill="#d6bfb0"/><circle cx="50.6" cy="66.4" r=".6" fill="#d6bfb0"/>
+        <circle cx="69" cy="63.5" r=".6" fill="#d6bfb0"/><circle cx="66.4" cy="66" r=".6" fill="#d6bfb0"/><circle cx="69.4" cy="66.4" r=".6" fill="#d6bfb0"/>
+        <ellipse cx="35.5" cy="62" rx="6" ry="3.2" fill="#f6bcb7" opacity=".5"/>
+        <ellipse cx="84.5" cy="62" rx="6" ry="3.2" fill="#f6bcb7" opacity=".5"/>
+        <path d="M57 71.5 C58.5 73 61.5 73 63 71.5" fill="none" stroke="#e6d6c6" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+      <g id="eye_left">
+        <path id="iris_left" d="M39 50 C41 45 44.5 43.5 47.5 44 C51 44.5 53 47 53.5 50 C52 54 49 56 46 56 C42.5 55.6 39.8 53 39 50Z" fill="url(#iris)" stroke="#5e4e47" stroke-width="1.1"/>
+        <g id="pupil_left">
+          <ellipse cx="46.5" cy="50" rx="2.1" ry="4.6" fill="#22303f"/>
+          <circle cx="48.6" cy="47.4" r="1.5" fill="#ffffff"/>
+          <circle cx="44.7" cy="52.6" r=".7" fill="#ffffff" opacity=".8"/>
+        </g>
+        <path d="M38.5 49.6 C41 44 49 42 54 48" fill="none" stroke="#5e4e47" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <g id="eye_right">
+        <path id="iris_right" d="M81 50 C79 45 75.5 43.5 72.5 44 C69 44.5 67 47 66.5 50 C68 54 71 56 74 56 C77.5 55.6 80.2 53 81 50Z" fill="url(#iris)" stroke="#5e4e47" stroke-width="1.1"/>
+        <g id="pupil_right">
+          <ellipse cx="73.5" cy="50" rx="2.1" ry="4.6" fill="#22303f"/>
+          <circle cx="75.6" cy="47.4" r="1.5" fill="#ffffff"/>
+          <circle cx="71.7" cy="52.6" r=".7" fill="#ffffff" opacity=".8"/>
+        </g>
+        <path d="M81.5 49.6 C79 44 71 42 66 48" fill="none" stroke="#5e4e47" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <g id="nose">
+        <path d="M56.5 60.5 C56.5 59 63.5 59 63.5 60.5 C63.5 62 61.2 63.6 60 64 C58.8 63.6 56.5 62 56.5 60.5Z" fill="url(#nose)"/>
+        <ellipse cx="58.8" cy="60.6" rx="1.2" ry=".6" fill="#ffffff" opacity=".6"/>
+      </g>
+      <path id="mouth" d="M60 64 L60 65.6 M60 65.6 C59 67.6 56.5 68 55 66.6 M60 65.6 C61 67.6 63.5 68 65 66.6" fill="none" stroke="#a88d80" stroke-width="1.1" stroke-linecap="round"/>
+      <path id="whiskers_left" d="M47 63 C38 60 28 59 18 60 M47 65.5 C38 65 28 66 19 68.5 M48 67.5 C40 69 32 71 24 75" fill="none" stroke="#cbbcae" stroke-width=".8" stroke-linecap="round"/>
+      <path id="whiskers_right" d="M73 63 C82 60 92 59 102 60 M73 65.5 C82 65 92 66 101 68.5 M72 67.5 C80 69 88 71 96 75" fill="none" stroke="#cbbcae" stroke-width=".8" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Mockup — Cozy Desktop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Courier+Prime:wght@400;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,100,1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf6ee; --paper-shade:#f1e7d8; --ink:#4b3a33; --ink-soft:#8a7268;
+  --blush:#f4c9d3; --rose:#d9627f; --kraft:#d9b98c;
+  --paper-shadow:0 1px 2px rgba(75,58,51,.18),0 6px 14px rgba(75,58,51,.12);
+}
+/* ---------- waktu: palet scene ---------- */
+[data-time="siang"]{
+  --sky-top:#8cc6ea; --sky-bot:#d6edf5; --cloud:#f6c2d0; --cloud-hi:#fde4eb; --cloud-lo:#e9a9bd;
+  --mount:#93b6cc; --hill-a:#b4d797; --hill-b:#98c97c; --hill-c:#86bd6c; --hill-d:#a4d385;
+  --tree:#5f9a58; --tree-hi:#7cb46b; --flower-dim:1; --stars:0; --sun:0; --moon:0; --widget-dim:1;
+}
+[data-time="sunrise"]{
+  --sky-top:#f2b9cb; --sky-bot:#ffe4c6; --cloud:#f9bcc6; --cloud-hi:#ffe8d8; --cloud-lo:#e9a0b0;
+  --mount:#b9a7c6; --hill-a:#c4d895; --hill-b:#a9cc80; --hill-c:#97c070; --hill-d:#b5d68a;
+  --tree:#6c9a5c; --tree-hi:#8fb874; --flower-dim:1; --stars:0; --sun:1; --moon:0; --widget-dim:1;
+}
+[data-time="sunset"]{
+  --sky-top:#8f87c6; --sky-bot:#f8b096; --cloud:#ef9fb5; --cloud-hi:#ffcfb6; --cloud-lo:#c98aa8;
+  --mount:#8c84ac; --hill-a:#a7bf80; --hill-b:#8eb06f; --hill-c:#7ba262; --hill-d:#96b876;
+  --tree:#557f50; --tree-hi:#6f9562; --flower-dim:.9; --stars:0; --sun:1; --moon:0; --widget-dim:.97;
+}
+[data-time="malam"]{
+  --sky-top:#1e2446; --sky-bot:#4a4a7e; --cloud:#5d5785; --cloud-hi:#7b70a0; --cloud-lo:#463f6b;
+  --mount:#3b4368; --hill-a:#41625a; --hill-b:#38574d; --hill-c:#304c43; --hill-d:#3c5c50;
+  --tree:#27403a; --tree-hi:#33514a; --flower-dim:.55; --stars:1; --sun:0; --moon:1; --widget-dim:.9;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1a1a1a;overflow:hidden}
+body{font-family:"Courier Prime",monospace;color:var(--ink)}
+
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1200px;transform-origin:center;overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.scene *{transition:fill 1.2s ease, stop-color 1.2s ease, opacity 1.2s ease}
+
+.clouds{animation:drift 180s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(60px)}}
+.flower{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.flower.sway{transform:rotate(9deg)}
+
+#petals{position:absolute;inset:0;pointer-events:none}
+
+/* ---------- widget dasar ---------- */
+.widgets{position:absolute;inset:0;filter:brightness(var(--widget-dim));transition:filter 1.2s;pointer-events:none}
+.widgets>*{pointer-events:auto}
+.w{position:absolute;transition:transform .25s ease}
+.w:hover{transform:var(--rot) translateY(-2px)}
+.paper{background:var(--paper);box-shadow:var(--paper-shadow);border-radius:2px}
+.tape{position:absolute;width:110px;height:30px;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px),rgba(244,201,211,.78);
+  box-shadow:0 1px 1px rgba(75,58,51,.08)}
+.label{font-size:15px;letter-spacing:.02em;color:var(--ink-soft)}
+
+/* jam: label kertas sobek */
+.clock{left:150px;top:70px;width:440px;padding:34px 38px 46px;--rot:rotate(-2deg);transform:var(--rot);
+  clip-path:polygon(0 0,100% 0,100% 92%,96% 95%,91% 91%,85% 96%,79% 92%,72% 97%,65% 92%,58% 96%,51% 91%,44% 96%,37% 92%,30% 97%,23% 92%,16% 96%,9% 91%,4% 95%,0 92%)}
+.clock .time{font-family:"Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;
+  font-weight:600;font-size:136px;line-height:.9;letter-spacing:-.02em}
+.clock .time .sec{font-size:40px;font-weight:400;color:var(--ink-soft);margin-left:6px}
+.clock .date{margin-top:14px;font-size:20px}
+.clock-wrap{position:absolute;left:0;top:0}
+.clock-tape{left:300px;top:58px;transform:rotate(6deg);z-index:2}
+
+/* cuaca: perangko */
+.stamp{left:640px;top:96px;width:168px;padding:10px;--rot:rotate(4deg);transform:var(--rot);
+  background:radial-gradient(circle,transparent 5px,var(--paper) 5.5px) -7px -7px/14px 14px;
+  filter:drop-shadow(0 4px 6px rgba(75,58,51,.18))}
+.stamp-in{background:var(--paper);border:1.5px solid var(--paper-shade);padding:12px 12px 14px;text-align:center}
+.stamp-sky{height:86px;border-radius:1px;background:linear-gradient(var(--sky-top),var(--sky-bot));position:relative;overflow:hidden}
+.stamp .temp{font-family:"Fraunces",serif;font-size:44px;font-weight:600;line-height:1;margin-top:10px}
+.stamp .city{font-size:14px;margin-top:6px}
+.stamp .cond{font-size:13px;color:var(--ink-soft)}
+
+/* quote: struk */
+.receipt-shadow{position:absolute;left:880px;top:64px;filter:drop-shadow(0 5px 8px rgba(75,58,51,.16));transform:rotate(-1.5deg)}
+.receipt{width:360px;padding:30px 30px 34px;background:var(--paper);
+  --s:9px;
+  -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--s)) 51% repeat-x,
+       conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--s)) 51% repeat-x;
+  mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--s)) 51% repeat-x,
+       conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--s)) 51% repeat-x}
+.receipt .head{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);border-bottom:1.5px dashed var(--paper-shade);padding-bottom:10px}
+.receipt blockquote{font-size:19px;line-height:1.45;margin:16px 0 12px}
+.receipt cite{display:block;font-style:normal;font-size:14px;color:var(--ink-soft);text-align:right}
+
+/* kalender */
+.cal{left:1480px;top:62px;width:340px;--rot:rotate(2deg);transform:var(--rot)}
+.cal-head{height:74px;padding:16px 22px;
+  background:repeating-linear-gradient(0deg,rgba(244,201,211,.55) 0 12px,transparent 12px 24px),
+             repeating-linear-gradient(90deg,rgba(244,201,211,.55) 0 12px,transparent 12px 24px),#fff;
+  border-bottom:1.5px solid var(--paper-shade)}
+.cal-head span{display:inline-block;background:var(--paper);padding:4px 12px 6px;font-family:"Fraunces",serif;font-size:24px;font-weight:600}
+.cal-body{padding:16px 20px 22px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;text-align:center;font-size:17px}
+.cal-grid .dow{font-size:13px;color:var(--ink-soft);padding-bottom:4px}
+.cal-grid .muted{color:#cbbcb2}
+.cal-grid .today{position:relative;color:var(--rose);font-weight:700}
+.cal-grid .today svg{position:absolute;left:50%;top:50%;width:40px;height:34px;transform:translate(-50%,-50%) rotate(-8deg);overflow:visible}
+
+/* polaroid */
+.polaroid{width:220px;padding:12px 12px 0;background:#fff;box-shadow:var(--paper-shadow)}
+.polaroid .ph{width:196px;height:196px;overflow:hidden}
+.polaroid img{display:block;width:196px;height:196px;object-fit:cover}
+.polaroid figcaption{font-family:"Caveat",cursive;font-size:30px;font-weight:600;text-align:center;padding:6px 0 10px}
+.p-boy{left:1190px;top:330px;--rot:rotate(-6deg);transform:var(--rot)}
+.p-pio{left:1300px;top:400px;--rot:rotate(5deg);transform:var(--rot);z-index:1}
+.p-pio .tape{left:62px;top:-14px;width:96px;transform:rotate(-4deg)}
+
+/* tugas: sticky note bergaris */
+.todo{left:1500px;top:500px;width:350px;padding:26px 26px 22px 28px;--rot:rotate(-1.5deg);transform:var(--rot);
+  background:repeating-linear-gradient(180deg,transparent 0 37px,rgba(138,114,104,.18) 37px 38px) 0 62px/100% 100% no-repeat,var(--paper)}
+.todo h3{font-family:"Fraunces",serif;font-size:28px;font-weight:600;height:50px}
+.todo ul{list-style:none}
+.todo li{display:flex;align-items:baseline;gap:12px;min-height:38px;line-height:38px;font-family:"Caveat",cursive;font-size:25px;font-weight:500;cursor:pointer}
+.todo li .box{flex:none;width:16px;height:16px;border:1.8px solid var(--ink);border-radius:3px 2px 4px 2px;transform:translateY(1px)}
+.todo li.done .t{color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:1.5px}
+.todo li.done .box{background:var(--ink-soft);border-color:var(--ink-soft)}
+.todo li .t{flex:1;min-width:0;line-height:1.15;padding:8px 0 6px}
+.todo li .due{flex:none;font-family:"Courier Prime",monospace;font-size:13px;color:var(--ink-soft);white-space:nowrap}
+.todo li .due.now{color:var(--rose);font-weight:700}
+.todo .add{font-family:"Caveat",cursive;font-size:24px;color:var(--ink-soft);height:38px;display:flex;align-items:center;border:0;background:none;width:100%;outline:none;color:var(--ink)}
+.todo .add::placeholder{color:#b8a69c}
+.pin{position:absolute;left:50%;top:-10px;width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff7 0 3px,transparent 4px),var(--blush);box-shadow:0 3px 3px rgba(75,58,51,.25)}
+
+/* folder kraft */
+.folder{left:1230px;top:810px;width:280px;--rot:rotate(2.5deg);transform:var(--rot)}
+.folder .tab{width:130px;height:30px;background:var(--kraft);border-radius:6px 10px 0 0;padding:6px 14px;font-size:14px;font-weight:700}
+.folder .body{background:var(--kraft);border-radius:0 4px 4px 4px;padding:18px 20px 20px;box-shadow:var(--paper-shadow);
+  background-image:radial-gradient(rgba(75,58,51,.07) 1px,transparent 1px);background-size:5px 5px}
+.folder .body .ttl{font-family:"Fraunces",serif;font-size:24px;font-weight:600;margin-bottom:10px}
+.folder a{display:block;color:var(--ink);text-decoration:none;font-size:16px;padding:5px 10px;margin:0 -10px;border-radius:2px}
+.folder a:hover{background:rgba(251,246,238,.55)}
+.folder a::before{content:"";display:inline-block;width:14px;height:10px;margin-right:10px;border:1.5px solid var(--ink);border-radius:1px 3px 1px 1px;vertical-align:-1px}
+
+/* kaca: pomodoro + musik (hanya dua) */
+.glass{background:rgba(255,255,255,.36);border:1px solid rgba(255,255,255,.62);border-radius:22px;
+  backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);
+  box-shadow:0 8px 24px rgba(75,58,51,.14)}
+.pomo{left:180px;top:430px;width:270px;padding:22px 22px 18px;text-align:center;--rot:rotate(0deg)}
+.ring{position:relative;width:190px;height:190px;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .t b{font-family:"Fraunces",serif;font-size:50px;font-weight:600;line-height:1}
+.ring .t span{font-size:13px;color:var(--ink-soft);margin-top:6px}
+.ctrls{display:flex;justify-content:center;gap:14px;margin-top:14px}
+.btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(75,58,51,.15);background:rgba(251,246,238,.7);
+  display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.btn.main{width:56px;height:44px;border-radius:22px;background:var(--ink);color:var(--paper);border:0}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+.music{left:150px;top:770px;width:440px;padding:16px;display:flex;gap:18px;align-items:center;--rot:rotate(0deg)}
+.cover{flex:none;width:104px;height:104px;border-radius:12px;overflow:hidden;
+  background:radial-gradient(circle at 50% 50%,#3a2e2b 0 9px,#f4c9d3 10px 11px,#3a2e2b 12px 46px,#5a4844 47px 48px,#3a2e2b 49px);
+  display:grid;place-items:center;font-size:11px;color:#f4c9d3}
+.track{flex:1;min-width:0}
+.track .src{font-size:12px;color:var(--ink-soft)}
+.track .ttl{font-family:"Fraunces",serif;font-size:22px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track .art{font-size:14px;color:var(--ink-soft)}
+.bar{height:4px;border-radius:2px;background:rgba(75,58,51,.15);margin:12px 0 4px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--ink);border-radius:2px}
+.times{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft)}
+.track .ctrls{justify-content:flex-start;margin-top:8px;gap:10px}
+.track .btn{width:36px;height:36px}
+.track .btn.main{width:52px;height:36px}
+
+/* bar pratinjau (khusus mockup) */
+.preview{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;gap:10px;padding:0 24px;
+  background:rgba(30,26,28,.55);backdrop-filter:blur(8px);color:#f4ece4;font-size:13px;z-index:10}
+.preview button{font:inherit;color:inherit;background:transparent;border:1px solid rgba(244,236,228,.35);border-radius:4px;padding:5px 12px;cursor:pointer}
+.preview button[aria-pressed="true"]{background:#f4ece4;color:#2a2224}
+.preview .note{margin-left:auto;opacity:.75}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" data-time="siang">
+
+  <!-- ================= SCENE ================= -->
+  <svg class="scene" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:var(--sky-top)"/>
+        <stop offset=".62" style="stop-color:var(--sky-bot)"/>
+      </linearGradient>
+      <radialGradient id="sunglow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#fff4d6" stop-opacity=".95"/>
+        <stop offset=".25" stop-color="#ffd9a8" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#ffc0a8" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="soft" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter>
+    </defs>
+
+    <rect width="1920" height="1200" fill="url(#sky)"/>
+    <g id="stars" style="opacity:var(--stars)"></g>
+    <g style="opacity:var(--moon)">
+      <circle cx="1060" cy="330" r="34" fill="#fbf3dc"/>
+      <circle cx="1074" cy="322" r="30" style="fill:var(--sky-top)" opacity=".9"/>
+    </g>
+    <g style="opacity:var(--sun)">
+      <circle cx="960" cy="600" r="260" fill="url(#sunglow)"/>
+      <circle cx="960" cy="600" r="46" fill="#fff1d2"/>
+    </g>
+
+    <g class="clouds" id="clouds" filter="url(#soft)"></g>
+
+    <path style="fill:var(--mount)" opacity=".85" d="M0 612 C120 590 190 560 290 572 C380 582 430 548 520 552 C620 556 660 590 760 586 C860 582 900 556 1000 560 C1110 565 1150 598 1260 590 C1360 582 1400 552 1500 556 C1610 560 1660 596 1780 588 C1850 584 1890 576 1920 580 L1920 720 L0 720Z"/>
+    <path style="fill:var(--hill-a)" d="M0 646 C260 612 520 664 780 642 C1040 620 1320 668 1580 640 C1740 624 1860 632 1920 640 L1920 1200 L0 1200Z"/>
+    <path style="fill:var(--hill-b)" d="M0 700 C220 660 500 700 760 770 C930 816 1060 870 1150 960 L1150 1200 L0 1200Z"/>
+    <path style="fill:var(--hill-c)" d="M1920 680 C1700 690 1440 730 1200 800 C1000 860 860 950 780 1200 L1920 1200Z"/>
+    <g id="trees"></g>
+    <path style="fill:var(--hill-d)" d="M0 880 C280 840 560 900 880 950 C1180 996 1500 914 1920 890 L1920 1200 L0 1200Z"/>
+    <g id="flowers" style="opacity:var(--flower-dim)"></g>
+
+    <!-- ===== Boy: kucing domestik putih krem, ramping, telinga peach, mata biru ===== -->
+    <g id="boy" transform="translate(700 880) scale(1.4)">
+      <ellipse cx="62" cy="146" rx="52" ry="8" fill="#000" opacity=".1"/>
+      <path d="M86 140 C122 142 132 112 114 98 C108 93 102 98 108 104 C118 114 110 130 86 130Z" fill="#f3ebe0" stroke="#d8c9b9" stroke-width="1.5"/>
+      <path d="M30 142 C20 112 28 80 60 74 C92 80 100 112 90 142Z" fill="#f9f4ec" stroke="#d8c9b9" stroke-width="1.5"/>
+      <path d="M48 92 C56 100 66 100 74 92" fill="none" stroke="#eadfd2" stroke-width="2"/>
+      <rect x="42" y="112" width="14" height="32" rx="7" fill="#fbf7f1" stroke="#d8c9b9" stroke-width="1.5"/>
+      <rect x="64" y="112" width="14" height="32" rx="7" fill="#fbf7f1" stroke="#d8c9b9" stroke-width="1.5"/>
+      <path d="M28 38 L32 4 L56 26Z" fill="#f6eee3" stroke="#d8c9b9" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M92 38 L88 4 L64 26Z" fill="#f6eee3" stroke="#d8c9b9" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M34 30 L35 12 L48 26Z" fill="#f2c6b0"/>
+      <path d="M86 30 L85 12 L72 26Z" fill="#f2c6b0"/>
+      <ellipse cx="60" cy="50" rx="35" ry="30" fill="#fbf7f1" stroke="#d8c9b9" stroke-width="1.5"/>
+      <path d="M44 26 C52 22 68 22 76 26" fill="none" stroke="#f0dccb" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="46" cy="50" rx="5.5" ry="6.5" fill="#86b9de"/>
+      <ellipse cx="74" cy="50" rx="5.5" ry="6.5" fill="#86b9de"/>
+      <ellipse cx="46" cy="51" rx="2" ry="4.5" fill="#2f3a4a"/>
+      <ellipse cx="74" cy="51" rx="2" ry="4.5" fill="#2f3a4a"/>
+      <circle cx="47.5" cy="48" r="1.4" fill="#fff"/><circle cx="75.5" cy="48" r="1.4" fill="#fff"/>
+      <path d="M56.5 60 L63.5 60 L60 64Z" fill="#eaa1a6"/>
+      <path d="M60 64 C59 68 55 69 53 67 M60 64 C61 68 65 69 67 67" fill="none" stroke="#b79b8c" stroke-width="1.3" stroke-linecap="round"/>
+      <ellipse cx="38" cy="61" rx="6" ry="3.5" fill="#f6c9c4" opacity=".55"/>
+      <ellipse cx="82" cy="61" rx="6" ry="3.5" fill="#f6c9c4" opacity=".55"/>
+      <path d="M36 62 L14 58 M36 65 L15 67 M84 62 L106 58 M84 65 L105 67" stroke="#d8c9b9" stroke-width="1"/>
+    </g>
+
+    <!-- ===== Pio: bulu panjang putih-oren, belang putih di dahi, mata amber, rebahan ===== -->
+    <g id="pio" transform="translate(905 928) scale(1.4)">
+      <ellipse cx="104" cy="122" rx="96" ry="9" fill="#000" opacity=".1"/>
+      <path d="M176 116 C214 112 214 76 190 70 C182 68 178 76 186 80 C198 88 192 104 172 104Z" fill="#e59a52" stroke="#c97f3c" stroke-width="1.5"/>
+      <path d="M30 120 C16 92 44 58 104 56 C160 56 192 84 182 120Z" fill="#fcf8f2" stroke="#ddd0c2" stroke-width="1.5"/>
+      <path d="M92 58 C130 52 172 66 184 98 C166 84 140 80 112 84 C100 74 94 66 92 58Z" fill="#e8a05a"/>
+      <path d="M120 84 C150 78 172 88 182 104" fill="none" stroke="#d98a45" stroke-width="2" stroke-linecap="round"/>
+      <path d="M34 120 C30 108 36 98 44 100 C42 92 52 86 58 92 C60 84 72 82 76 90 C82 84 92 88 92 96 C98 94 104 102 100 112 L100 120Z" fill="#fffdf9" stroke="#ddd0c2" stroke-width="1.2"/>
+      <ellipse cx="54" cy="122" rx="14" ry="7" fill="#fffdf9" stroke="#ddd0c2" stroke-width="1.2"/>
+      <ellipse cx="84" cy="122" rx="14" ry="7" fill="#fffdf9" stroke="#ddd0c2" stroke-width="1.2"/>
+      <path d="M30 44 L28 8 L58 28Z" fill="#e59a52" stroke="#c97f3c" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M100 44 L102 8 L72 28Z" fill="#e59a52" stroke="#c97f3c" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M34 36 L33 16 L50 28Z" fill="#f4c2b4"/><path d="M96 36 L97 16 L80 28Z" fill="#f4c2b4"/>
+      <path d="M33 18 l-3 -6 M37 22 l-4 -4 M97 18 l3 -6 M93 22 l4 -4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="65" cy="54" r="38" fill="#fcf8f2" stroke="#ddd0c2" stroke-width="1.5"/>
+      <path d="M30 46 C32 26 48 18 60 17 C60 30 58 42 54 52 C46 54 36 52 30 46Z" fill="#e8a05a"/>
+      <path d="M100 46 C98 26 82 18 70 17 C70 30 72 42 76 52 C84 54 94 52 100 46Z" fill="#e8a05a"/>
+      <path d="M36 74 C30 82 34 92 44 90 M94 74 C100 82 96 92 86 90" fill="none" stroke="#ddd0c2" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M44 54 C47 50 54 50 57 54" fill="#c98b2e" stroke="#5a3a22" stroke-width="1.6"/>
+      <path d="M73 54 C76 50 83 50 86 54" fill="#c98b2e" stroke="#5a3a22" stroke-width="1.6"/>
+      <ellipse cx="50.5" cy="55.5" rx="5" ry="3.5" fill="#c98b2e"/><ellipse cx="79.5" cy="55.5" rx="5" ry="3.5" fill="#c98b2e"/>
+      <ellipse cx="50.5" cy="56" rx="1.6" ry="3" fill="#3b2617"/><ellipse cx="79.5" cy="56" rx="1.6" ry="3" fill="#3b2617"/>
+      <path d="M44 53 C48 50.5 53 50.5 57 53 M73 53 C77 50.5 82 50.5 86 53" fill="none" stroke="#5a3a22" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M61.5 64 L68.5 64 L65 68Z" fill="#d98a7e"/>
+      <path d="M65 68 C64 72 60 73 58 71 M65 68 C66 72 70 73 72 71" fill="none" stroke="#b79b8c" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M40 66 L16 62 M40 69 L17 72 M90 66 L114 62 M90 69 L113 72" stroke="#ddd0c2" stroke-width="1"/>
+    </g>
+  </svg>
+
+  <canvas id="petals"></canvas>
+
+  <!-- ================= WIDGET ================= -->
+  <div class="widgets">
+
+    <div class="w clock paper" style="--rot:rotate(-2deg)">
+      <div class="time" id="time">10:42<span class="sec" id="sec">08</span></div>
+      <div class="date" id="date">Selasa, 1 Desember 2026</div>
+    </div>
+    <div class="tape clock-tape" style="left:430px;top:56px"></div>
+
+    <div class="w stamp" style="--rot:rotate(4deg)">
+      <div class="stamp-in">
+        <div class="stamp-sky">
+          <svg viewBox="0 0 120 86" width="100%" height="100%">
+            <circle cx="40" cy="36" r="16" fill="#fff2c9"/>
+            <g fill="#fff"><circle cx="64" cy="54" r="14"/><circle cx="82" cy="48" r="17"/><circle cx="98" cy="57" r="11"/><rect x="58" y="54" width="48" height="14" rx="7"/></g>
+          </svg>
+        </div>
+        <div class="temp">29°</div>
+        <div class="city">Surakarta</div>
+        <div class="cond">berawan · contoh</div>
+      </div>
+    </div>
+
+    <div class="receipt-shadow">
+      <div class="receipt">
+        <div class="head"><span>QUOTE HARI INI</span><span id="rdate">01.12.26</span></div>
+        <blockquote>“Nothing is particularly hard if you divide it into small jobs.”</blockquote>
+        <cite>— Henry Ford</cite>
+      </div>
+    </div>
+
+    <div class="w cal paper" style="--rot:rotate(2deg)">
+      <div class="cal-head"><span>Desember</span></div>
+      <div class="cal-body"><div class="cal-grid" id="calgrid"></div></div>
+    </div>
+
+    <figure class="w polaroid p-boy" style="--rot:rotate(-6deg)">
+      <div class="ph"><img src="../../foto%20kucing/boy.jpeg" alt="Boy" style="object-position:50% 0%;transform:scale(1.7);transform-origin:56% 26%"></div>
+      <figcaption>Boy</figcaption>
+    </figure>
+    <figure class="w polaroid p-pio" style="--rot:rotate(5deg)">
+      <div class="tape"></div>
+      <div class="ph"><img src="../../foto%20kucing/pio.jpeg" alt="Pio" style="object-position:46% 36%;transform:scale(1.25);transform-origin:46% 45%"></div>
+      <figcaption>Pio</figcaption>
+    </figure>
+
+    <div class="w todo paper" style="--rot:rotate(-1.5deg)">
+      <div class="pin"></div>
+      <h3>Tugas</h3>
+      <ul id="todo">
+        <li><span class="box"></span><span class="t">Laporan praktikum MetNum</span><span class="due now">hari ini 23.59</span></li>
+        <li><span class="box"></span><span class="t">Progress game PBO</span><span class="due">Kam</span></li>
+        <li class="done"><span class="box"></span><span class="t">Kuis Basis Data</span><span class="due">selesai</span></li>
+      </ul>
+      <input class="add" placeholder="+ tulis tugas baru…" aria-label="Tugas baru">
+    </div>
+
+    <div class="w folder" style="--rot:rotate(2.5deg)">
+      <div class="tab">KULIAH</div>
+      <div class="body">
+        <div class="ttl">Semester 3</div>
+        <a href="#">Basis Data</a>
+        <a href="#">DAA</a>
+        <a href="#">Matematika Diskrit 2</a>
+        <a href="#">Metode Numerik</a>
+        <a href="#">PBO</a>
+        <a href="#">Sistem Operasi</a>
+      </div>
+    </div>
+
+    <div class="w pomo glass">
+      <div class="ring">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(75,58,51,.12)" stroke-width="9"/>
+          <circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="#d9627f" stroke-width="9" stroke-linecap="round"
+                  stroke-dasharray="552.9" stroke-dashoffset="0"/>
+        </svg>
+        <div class="t"><b id="pomoTime">25:00</b><span>fokus · sesi 2 dari 4</span></div>
+      </div>
+      <div class="ctrls">
+        <button class="btn" aria-label="Ulang"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+        <button class="btn main" id="pomoBtn" aria-label="Mulai"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="btn" aria-label="Lewati"><svg viewBox="0 0 24 24"><path d="M6 6v12l8.5-6zM16 6h2v12h-2z"/></svg></button>
+      </div>
+    </div>
+
+    <div class="w music glass">
+      <div class="cover">cover</div>
+      <div class="track">
+        <div class="src">Spotify · sedang diputar</div>
+        <div class="ttl">Judul lagu</div>
+        <div class="art">Nama artis</div>
+        <div class="bar"><i></i></div>
+        <div class="times"><span>1:24</span><span>3:41</span></div>
+        <div class="ctrls">
+          <button class="btn" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+          <button class="btn main" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+          <button class="btn" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- khusus mockup: menempati area taskbar -->
+  <div class="preview">
+    <span>Pratinjau waktu:</span>
+    <button data-t="sunrise">Sunrise</button>
+    <button data-t="siang">Siang</button>
+    <button data-t="sunset">Sunset</button>
+    <button data-t="malam">Malam</button>
+    <span class="note">Mockup statis. Cuaca, musik, dan isi tugas masih contoh.</span>
+  </div>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const stage = document.getElementById("stage");
+const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; };
+
+// random dengan seed supaya layout scene sama setiap dibuka
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1200);
+  stage.style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener("resize", fit); fit();
+
+// --- waktu ---
+function slotFor(h) { return h >= 5 && h < 7 ? "sunrise" : h >= 7 && h < 17 ? "siang" : h >= 17 && h < 19 ? "sunset" : "malam"; }
+function setTime(t) {
+  stage.dataset.time = t;
+  document.querySelectorAll(".preview button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
+}
+document.querySelectorAll(".preview button").forEach(b => b.onclick = () => setTime(b.dataset.t));
+setTime(slotFor(new Date().getHours()));
+
+// --- jam ---
+const hari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const pad = n => String(n).padStart(2, "0");
+function tick() {
+  const d = new Date();
+  document.getElementById("time").firstChild.nodeValue = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  document.getElementById("sec").textContent = pad(d.getSeconds());
+  document.getElementById("date").textContent = `${hari[d.getDay()]}, ${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
+}
+tick(); setInterval(tick, 1000);
+
+// --- kalender ---
+(function () {
+  const d = new Date(), y = d.getFullYear(), m = d.getMonth();
+  document.querySelector(".cal-head span").textContent = `${bulan[m]} ${y}`;
+  const g = document.getElementById("calgrid");
+  ["S","S","R","K","J","S","M"].forEach(x => g.insertAdjacentHTML("beforeend", `<div class="dow">${x}</div>`));
+  const first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate(), prev = new Date(y, m, 0).getDate();
+  for (let i = first; i > 0; i--) g.insertAdjacentHTML("beforeend", `<div class="muted">${prev - i + 1}</div>`);
+  for (let i = 1; i <= days; i++) {
+    const today = i === d.getDate();
+    g.insertAdjacentHTML("beforeend", today
+      ? `<div class="today">${i}<svg viewBox="0 0 40 34"><path d="M30 5 C16 0 3 8 4 18 C5 28 18 32 28 29 C38 26 40 14 32 8 C28 5 22 4 17 6" fill="none" stroke="#d9627f" stroke-width="2" stroke-linecap="round"/></svg></div>`
+      : `<div>${i}</div>`);
+  }
+})();
+
+// --- tugas: centang ---
+document.querySelectorAll("#todo li").forEach(li => li.onclick = () => li.classList.toggle("done"));
+
+// --- pomodoro (demo, berjalan cepat supaya terlihat) ---
+(function () {
+  const arc = document.getElementById("arc"), out = document.getElementById("pomoTime"), btn = document.getElementById("pomoBtn");
+  const C = 552.9, total = 25 * 60; let left = total, timer = null;
+  const draw = () => { out.textContent = `${pad(Math.floor(left / 60))}:${pad(left % 60)}`; arc.style.strokeDashoffset = C * (1 - left / total); };
+  btn.onclick = () => {
+    if (timer) { clearInterval(timer); timer = null; btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'; return; }
+    timer = setInterval(() => { left = Math.max(0, left - 1); draw(); }, 1000);
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
+  };
+  draw();
+})();
+
+// --- scene: bintang ---
+const stars = document.getElementById("stars");
+for (let i = 0; i < 120; i++) el("circle", { cx: rnd() * 1920, cy: rnd() * 560, r: rnd() * 1.6 + .4, fill: "#fff", opacity: (rnd() * .6 + .3).toFixed(2) }, stars);
+
+// --- scene: awan pink (pita cumulus seperti referensi) ---
+const clouds = document.getElementById("clouds");
+function cloud(cx, cy, w, h) {
+  const g = el("g", {}, clouds);
+  const n = Math.round(w / 34);
+  for (let i = 0; i < n; i++) {
+    const x = cx - w / 2 + (i + .5) * (w / n) + (rnd() - .5) * 20;
+    const arch = Math.sin((i + .5) / n * Math.PI);
+    const r = h * (.35 + arch * .55) * (.8 + rnd() * .35);
+    el("circle", { cx: x, cy: cy - arch * h * .45, r, style: "fill:var(--cloud)" }, g);
+  }
+  for (let i = 0; i < n * .7; i++) {
+    const x = cx - w / 2 + rnd() * w, arch = Math.sin((x - cx + w / 2) / w * Math.PI);
+    el("circle", { cx: x - 8, cy: cy - arch * h * .6 - 10, r: h * (.18 + arch * .3), style: "fill:var(--cloud-hi)", opacity: .9 }, g);
+  }
+  el("ellipse", { cx, cy: cy + h * .32, rx: w * .52, ry: h * .22, style: "fill:var(--cloud-lo)", opacity: .5 }, g);
+}
+cloud(260, 150, 620, 170); cloud(880, 120, 560, 150); cloud(1420, 170, 700, 190); cloud(1880, 120, 420, 140);
+cloud(560, 380, 460, 110); cloud(1300, 420, 520, 110); cloud(120, 470, 360, 90); cloud(1800, 470, 380, 90);
+
+// --- scene: pohon bulat di bukit ---
+const trees = document.getElementById("trees");
+function tree(x, y, s) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, trees);
+  el("rect", { x: -4, y: -10, width: 8, height: 34, rx: 3, fill: "#7a5a46" }, g);
+  [[0,-40,30],[-24,-26,24],[24,-28,24],[-10,-58,22],[14,-56,20]].forEach(([dx,dy,r]) => el("circle", { cx: dx, cy: dy, r, style: "fill:var(--tree)" }, g));
+  [[-6,-50,12],[16,-40,10]].forEach(([dx,dy,r]) => el("circle", { cx: dx, cy: dy, r, style: "fill:var(--tree-hi)" }, g));
+}
+tree(120, 670, 1.3); tree(220, 664, 1.0); tree(60, 690, .9); tree(1560, 716, 1.1); tree(1640, 706, .8); tree(700, 650, .45); tree(1180, 640, .4);
+
+// --- scene: padang bunga ---
+const flowers = document.getElementById("flowers");
+const petalCols = ["#f6b5c6", "#f9cad5", "#fde6df", "#f7c6a6", "#ffffff", "#f3a9be"];
+const flowerNodes = [];
+function flower(x, y, s) {
+  const g = el("g", { class: "flower", transform: `translate(${x} ${y})` }, flowers);
+  const inner = el("g", { transform: `scale(${s})` }, g);
+  const col = petalCols[Math.floor(rnd() * petalCols.length)];
+  el("path", { d: "M0 0 L0 14", stroke: "#6fa35a", "stroke-width": 1.6 }, inner);
+  for (let k = 0; k < 5; k++) el("ellipse", { cx: 0, cy: -5, rx: 3.4, ry: 5.2, fill: col, transform: `rotate(${k * 72})` }, inner);
+  el("circle", { cx: 0, cy: 0, r: 2.2, fill: "#f2cf6e" }, inner);
+  flowerNodes.push({ g, x, y });
+}
+for (let i = 0; i < 520; i++) {
+  const t = Math.pow(rnd(), .7);
+  const y = 880 + t * 320 + (rnd() - .5) * 30;
+  const x = rnd() * 1920;
+  if (x > 760 && x < 1260 && y > 900 && y < 1080 && rnd() < .7) continue; // beri ruang untuk kucing
+  flower(x, y, .8 + t * 1.6);
+}
+for (let i = 0; i < 260; i++) { // bunga kecil di bukit tengah
+  const x = rnd() * 1920, y = 700 + rnd() * 190;
+  flower(x, y, .35 + (y - 700) / 190 * .45);
+}
+flowerNodes.sort((a, b) => a.y - b.y).forEach(f => flowers.appendChild(f.g));
+// kucing di depan bunga yang lebih jauh
+const svg = document.querySelector(".scene");
+svg.appendChild(document.getElementById("boy")); svg.appendChild(document.getElementById("pio"));
+
+// --- interaksi: kelopak mengikuti kursor + bunga bergoyang ---
+const cv = document.getElementById("petals"), ctx = cv.getContext("2d");
+cv.width = 1920; cv.height = 1200;
+const parts = []; let last = 0;
+function stagePoint(e) { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1920, (e.clientY - r.top) / r.height * 1200]; }
+stage.addEventListener("pointermove", e => {
+  const [x, y] = stagePoint(e), now = performance.now();
+  if (now - last > 28 && parts.length < 40) {
+    last = now;
+    parts.push({ x, y, vx: (Math.random() - .5) * .6, vy: .4 + Math.random() * .5, rot: Math.random() * 6, vr: (Math.random() - .5) * .08, life: 0,
+      col: petalCols[Math.floor(Math.random() * 4)] });
+  }
+  for (const f of flowerNodes) {
+    if (Math.abs(f.x - x) < 40 && Math.abs(f.y - y) < 40 && !f.g.classList.contains("sway")) {
+      f.g.classList.add("sway"); setTimeout(() => f.g.classList.remove("sway"), 500);
+    }
+  }
+});
+(function loop() {
+  ctx.clearRect(0, 0, 1920, 1200);
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i]; p.life += 1 / 72; p.x += p.vx + Math.sin(p.life * 6) * .4; p.y += p.vy; p.rot += p.vr;
+    if (p.life >= 1) { parts.splice(i, 1); continue; }
+    ctx.save(); ctx.globalAlpha = 1 - p.life; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+    ctx.fillStyle = p.col; ctx.beginPath(); ctx.ellipse(0, 0, 4, 6.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  requestAnimationFrame(loop);
+})();
+
+// --- kucing bereaksi saat diklik (cuplikan perilaku nanti) ---
+["boy", "pio"].forEach(id => {
+  const c = document.getElementById(id); c.style.cursor = "pointer"; c.style.pointerEvents = "auto";
+  const base = c.getAttribute("transform");
+  c.addEventListener("click", () => {
+    c.setAttribute("transform", base.replace(/translate\((\d+) (\d+)\)/, (m, a, b) => `translate(${a} ${b - 14})`));
+    setTimeout(() => c.setAttribute("transform", base), 220);
+  });
+});
+document.getElementById("rdate").textContent = (() => { const d = new Date(); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${String(d.getFullYear()).slice(2)}`; })();
+</script>
+</body>
+</html>
